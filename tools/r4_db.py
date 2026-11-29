@@ -1,6 +1,6 @@
-"""네 지역(도심·강남·여의도·마포) 같은 규칙 자료(r4)의 결과를 연구 데이터베이스에 넣는다 (2026-11-23).
+"""네 지역(도심·강남·여의도·마포) 같은 규칙 자료의 결과를 연구 데이터베이스에 넣는다 (2026-11-23).
 입력: tools/derived/r4/{unified4.json, compare257.json, drive4.json, select_summary.json, buildings_r4.csv}
-- 이전 3권역 결과 표(r3_summary·r3_tertile·r3_blocks)는 r4 표로 대체한다(이전 CSV는 data/db/csv/_구버전_3권역/로 옮김).
+- 이전 3권역 결과 표(r3_summary·r3_tertile·r3_blocks)는 네 지역 표(area4_)로 대체한다(이전 CSV는 data/db/csv/_구버전_3권역/로 옮김).
 - districts 표를 네 지역으로 갱신한다.
 usage: python3 tools/r4_db.py"""
 import json, os, sqlite3, shutil
