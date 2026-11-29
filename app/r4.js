@@ -1,16 +1,16 @@
 /* 서울 오피스 네 지역(도심·강남·여의도·마포) — 같은 수집·결합·선별 절차와 같은 계산으로 만든 591동의 결과(원고 제7장).
-   표는 research.sqlite의 r4_* 표에서 질의한다. 모든 성능 값은 EnergyPlus 23.2 시뮬레이션 값이다. */
+   표는 research.sqlite의 area4_* 표에서 질의한다. 모든 성능 값은 EnergyPlus 23.2 시뮬레이션 값이다. */
 'use strict';
 const R4A = ['CBD', 'GBD', 'YBD', 'MPO'];
 const R4N = { CBD: '도심', GBD: '강남', YBD: '여의도', MPO: '마포' };
 const R4COL = { CBD: '#7a4f9d', GBD: '#1f6f8b', YBD: '#b06a2a', MPO: '#2f7d6b' };
-const r4ok = () => { try { return q("SELECT COUNT(*) n FROM r4_areas")[0].n > 0; } catch (e) { return false; } };
+const r4ok = () => { try { return q("SELECT COUNT(*) n FROM area4_areas")[0].n > 0; } catch (e) { return false; } };
 const R4ST = { alt: 'F0', cond: '차폐 포함', subset: 'all', ter: 'F0' };
 const TERL = { low: '적게 가려짐', mid: '중간', high: '많이 가려짐' };
 
 function r4Section() {
   if (!r4ok()) return '';
-  const A = q('SELECT * FROM r4_areas'); const tot = A.reduce((s, r) => s + r.n, 0);
+  const A = q('SELECT * FROM area4_areas'); const tot = A.reduce((s, r) => s + r.n, 0);
   const alts = ORDER.map(t => `<option value="${t}">${esc(altName(t))}</option>`).join('');
   return `<h2 id="r4">서울 오피스 네 지역 ${num(tot)}동</h2>
   <p>국가승인통계의 서울 오피스 권역(도심, 강남, 여의도·마포)을 근거로 정한 네 지역(도심, 강남, 여의도, 마포)의 업무 용도 6층 이상 건물에, 네 지역 공통의 자료 생성 절차(OpenStreetMap 윤곽 + 건축물대장 표제부 결합, 같은 높이 규칙, 350 m 안 주변 건물 전부 조회)와 역삼 257동과 같은 모델·기상·계산 간격·대안을 적용하였다(원고 제7장, 부록 A.2). 강남의 계산 대상 가운데 257동에도 속하는 141동(같은 윤곽 135동, 윤곽이 다른 같은 건물 6동)도 이 절차로 계산하였으며, 두 대상을 합한 계산 대상은 총 707동이다. 마포는 업무 기능 지구단위계획구역이 없어 마포대로에서 30 m 이내의 상업지역(용도지역)을 구역으로 하였다.</p>
@@ -40,8 +40,8 @@ function r4Bind() {
   draw(); r4DrawMore();
 }
 function r4DrawAlts() {
-  const S = q('SELECT * FROM r4_summary WHERE cond=? AND subset=?', [R4ST.cond, R4ST.subset]);
-  const C = q("SELECT * FROM r4_cmp257 WHERE cond=? AND grp LIKE '역삼%'", [R4ST.cond]);
+  const S = q('SELECT * FROM area4_summary WHERE cond=? AND subset=?', [R4ST.cond, R4ST.subset]);
+  const C = q("SELECT * FROM area4_cmp257 WHERE cond=? AND grp LIKE '역삼%'", [R4ST.cond]);
   const ns = Object.fromEntries(R4A.map(a => [a, (S.find(r => r.area === a) || {}).n]));
   const rows = ORDER.map(t => {
     const o = { name: altName(t) };
@@ -55,38 +55,38 @@ function r4DrawAlts() {
   const cols2 = [{ h: '대안', k: 'name' }, ...R4A.map(a => ({ h: R4N[a], k: a, num: 1, f: v => v.n == null ? '—' : `${pct(v.dpeak_med)} / ${sgn(v.dUDI_med, 1, '%p')} / ρ ${v.rho_obstr == null ? '—' : sgn(v.rho_obstr, 2)}` + (R4ST.cond === '차폐 포함' && v.sign_flip != null ? ` / ${v.sign_flip}` : '') }))];
   $('#r4alts').innerHTML = `<p class="small">건물별 EUI 변화의 중앙값(개선 전 대비, 같은 주변 차폐 조건의 개선 전 기준). 괄호는 EUI가 줄어든 건물 수.</p>${table(cols, rows, { nw: 1 })}
     <p class="small">피크전력 변화 중앙값 / UDI 변화 중앙값 / 평균 차폐각과의 Spearman ρ${R4ST.cond === '차폐 포함' ? ' / 차폐를 빼면 증감 방향이 바뀌는 건물 수' : ''}</p>${table(cols2, rows2, { nw: 1 })}
-    ${note('지역 합산 EUI 변화(모델 바닥면적 가중)와 건물별 값은 데이터베이스의 r4_summary 표에 있다. 역삼 257동 열은 원고 표 5-2·5-6, 140동 열은 그 가운데 테헤란로제2지구 가구 안의 건물이다. ' + SIMNOTE)}`;
+    ${note('지역 합산 EUI 변화(모델 바닥면적 가중)와 건물별 값은 데이터베이스의 area4_summary 표에 있다. 역삼 257동 열은 원고 표 5-2·5-6, 140동 열은 그 가운데 테헤란로제2지구 가구 안의 건물이다. ' + SIMNOTE)}`;
 }
 function r4DrawTer() {
-  const T = q('SELECT * FROM r4_tertile WHERE alt=? AND subset=?', [R4ST.ter, R4ST.subset]);
+  const T = q('SELECT * FROM area4_tertile WHERE alt=? AND subset=?', [R4ST.ter, R4ST.subset]);
   const rows = ['low', 'mid', 'high'].map(t => { const o = { t: TERL[t] }; for (const a of R4A) o[a] = T.find(x => x.area === a && x.tertile === t) || {}; return o; });
   $('#r4tert').innerHTML = table([{ h: '가려진 정도(257동 3분위 경계 14.6°·22.8°)', k: 't' }, ...R4A.map(a => ({ h: R4N[a], k: a, num: 1, f: v => v.n ? `${pct(v.dEUI_med)} <span class="small">(${v.n}동)</span>` : '—', cls: v => bad(v.dEUI_med) }))], rows, { nw: 1 }) +
     note('차폐 포함 결과. 구간 경계는 모든 지역에 역삼 257동의 3분위 경계를 그대로 적용하였다(같은 가려진 정도의 건물끼리 비교).');
 }
 function r4DrawMore() {
   let h = '';
-  const B = q('SELECT * FROM r4_blocks');
+  const B = q('SELECT * FROM area4_blocks');
   if (B.length) {
     const rows = ORDER.map(t => { const o = { name: altName(t) }; for (const a of R4A) o[a] = B.find(x => x.area === a && x.alt === t) || {}; return o; });
     const nb = Object.fromEntries(R4A.map(a => [a, (B.find(x => x.area === a) || {}).n_blocks]));
     h += `<h3>가구 단위 수치</h3>${table([{ h: '대안', k: 'name' }, ...R4A.map(a => ({ h: `${R4N[a]}(가구 ${nb[a] ?? '—'}개)`, k: a, num: 1, f: v => v.n_blocks ? `${pct(v.dEUI_med)} / ${pct(v.dpeak_med)} <span class="small">(${v.both_dec})</span>` : '—' }))], rows, { nw: 1 })}
       ${note('가구 안 계산 건물의 시간별 결과를 더한 가구 EUI 변화 / 가구 피크전력 변화의 가구별 중앙값(차폐 포함). 괄호는 둘 다 줄어든 가구 수. 가구 안의 6층 미만 건물 등은 빠져 있어 가구 전체 값은 아니다.')}`;
   }
-  const AD = q('SELECT * FROM r4_added');
+  const AD = q('SELECT * FROM area4_added');
   if (AD.length) {
     const keys = [...new Set(AD.map(r => r.cond_key))];
     const rows = keys.map(k => { const o = { name: (AD.find(r => r.cond_key === k) || {}).label }; for (const a of R4A) o[a] = AD.find(r => r.area === a && r.cond_key === k) || {}; return o; });
     h += `<h3>작동 기간·장치 배치를 바꾼 조건</h3>${table([{ h: '조건', k: 'name' }, ...R4A.map(a => ({ h: R4N[a], k: a, num: 1, f: v => v.n ? `${pct(v.dEUI_med)} <span class="small">(${v.eui_dec}/${v.n})</span> · 기본 ${pct(v.base_dEUI_med)}` : '—' }))], rows, { nw: 1 })}
       ${note('건물별 EUI 변화 중앙값(차폐 포함, 개선 전 대비). "기본"은 같은 건물의 표준 조건(연중 작동 또는 냉방 기간 작동, 단변 배치, 야간에도 내림) 결과.')}`;
   }
-  const DV = (() => { try { return q('SELECT * FROM r4_drive'); } catch (e) { return []; } })();
+  const DV = (() => { try { return q('SELECT * FROM area4_drive'); } catch (e) { return []; } })();
   if (DV.length) {
     const ks = ['S3', 'LH_C', 'VF_C', 'BT_T300', 'LT_T300', 'PK'];
     const rows = ks.map(k => { const o = { name: altName(k) }; for (const a of R4A) o[a] = DV.find(r => r.area === a && r.alt === k) || {}; return o; });
     h += `<h3>키네틱 장치의 구동 전력량</h3>${table([{ h: '대안', k: 'name' }, ...R4A.map(a => ({ h: R4N[a], k: a, num: 1, f: v => v.n ? `${num(v.drive_kWh_m2_sb05, 3)} kWh/(m²·yr) · ${pct(v.dEUI_drive_med_sb05)} <span class="small">(${v.dec_drive_sb05})</span>` : '—' }))], rows, { nw: 1 })}
       ${note('원고 식 (4-1)·(4-2), 표 4-5 사양(작동 중 110 W, 대기전력 0.5 W, 각도 조절 2초·내림/올림 30초, 모터당 창 6 m²)으로 구한 건물별 구동 전력량 중앙값과, 이를 더한 EUI 변화 중앙값(괄호는 그래도 EUI가 줄어든 건물 수).')}`;
   }
-  const SE = q('SELECT * FROM r4_sens');
+  const SE = q('SELECT * FROM area4_sens');
   if (SE.length) {
     const vs = [...new Set(SE.map(r => r.variant))];
     const rows = vs.map(v => { const o = { name: (SE.find(r => r.variant === v) || {}).label }; for (const a of R4A) { const x = SE.filter(r => r.area === a && r.variant === v); o[a] = x.length ? { ss: x.reduce((s, r) => s + r.same_sign, 0), n: x.reduce((s, r) => s + r.n, 0), rmin: Math.min(...x.filter(r => r.rho != null).map(r => r.rho)) } : null; } return o; });
@@ -102,7 +102,7 @@ function r4DrawMarkers(alt, cond, mode) {
   if (R4LAYER) R4LAYER.remove();
   R4LAYER = L.layerGroup().addTo(MAP);
   const col = 'dEUI_' + alt + (cond === '차폐 제외' ? '_nosh' : '');
-  let rows; try { rows = q(`SELECT area, osm, name, floors, obstr_deg, lat, lon, ${col} AS v FROM r4_buildings`); } catch (e) { return; }
+  let rows; try { rows = q(`SELECT area, osm, name, floors, obstr_deg, lat, lon, ${col} AS v FROM area4_buildings`); } catch (e) { return; }
   const lim = 2;
   for (const b of rows) {
     if (b.lat == null) continue;
