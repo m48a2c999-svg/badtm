@@ -42,7 +42,7 @@ export function controlState(tag,{month,day,minute,irr,direct,profile,azDifferen
  const weekday=new Date(Date.UTC(2023,month-1,day)).getUTCDay();
  const peak=weekday>=1&&weekday<=5&&minute>=780&&minute<1080;
  const vertical=tag.startsWith('VF');
- if(vertical&&face!==90&&face!==270)return{angle:0,deployed:false,active:false,label:'이 입면에는 미적용',reason:'수직 루버는 동·서 입면에만 적용합니다.'};
+ if(vertical&&face!==90&&face!==270)return{angle:0,deployed:false,active:false,label:'이 입면에는 미적용',reason:'수직 루버는 평면의 단변 두 입면(모델의 동·서)에만 둡니다. 이 화면은 단변을 동·서로 놓고 보여 줍니다.'};
  if(tag==='S1')return{angle:0,deployed:false,active:false,label:'차양 없음',reason:'주변 건물의 차폐만 반영한 기준 모델입니다.'};
  if(['F0','LH_F0','VF_F0'].includes(tag))return{angle:0,deployed:true,active:false,label:'고정 상태',reason:'고정형은 시간이나 일사량에 따라 움직이지 않습니다.'};
  const cut=vertical?Math.min(80,Math.max(0,90-Math.abs(azDifference))):Math.min(80,Math.max(0,90-profile));

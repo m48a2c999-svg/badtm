@@ -40,10 +40,10 @@ export function createPaperRenderer(api,S){
    caption('03 / REPRODUCIBLE COMPARISON','계산 조건을 맞추고, 지표를 나누어 읽습니다.','보정 가정: 기기 밀도 1.0 · 냉동기 COP 배수 2.0 / 계절 비교·민감도 계산은 별도');
   }else if(i===3){
    heading('04 / ALTERNATIVES','고정형 3종과 키네틱 6종을 비교합니다.');
-   const rows=[['고정형 3종','블라인드 · 수평 루버 · 수직 루버'],['컷오프 제어 3종','직달일사를 막는 각도 · 연중 작동'],['일사량 제어 2종','5~9월 · 입면 일사 300 W/m² 초과'],['피크 시간 제어 1종','평일 13~18시 폐쇄 · 연중 작동']];
+   const rows=[['고정형 3종','블라인드·수평 루버 4개 입면 · 수직 루버 단변 2개 입면'],['컷오프 제어 3종','직달일사를 막는 각도 · 연중 작동'],['일사량 제어 2종','5~9월 · 입면 일사 300 W/m² 초과'],['피크 시간 제어 1종','평일 13~18시 폐쇄 · 연중 작동']];
    rows.forEach((r,k)=>{const y=359+k*108;text(r[0],66,y,29,k===2?gold:white,500);text(r[1],66,y+43,23,muted);});
    const P=camera([145,75,210],[0,0,0],[1410,508],1040),angle=mix(.12,1.08,(Math.sin(local*.35-Math.PI/2)+1)/2);beams(P,angle,t,{alpha:.45});panel(P,angle);
-   caption('04 / CONTROL','제어 신호와 작동 계절을 구분합니다.','오른쪽은 수평 루버 작동 원리의 예시 / 정확한 제어각·일사량 출력 재현은 아닙니다.');
+   caption('04 / CONTROL','제어 신호와 작동 계절을 구분합니다.','장치는 모든 층의 창(띠창) 전체를 덮음 / 오른쪽은 수평 루버 작동 원리의 예시이며 정확한 제어각 재현은 아닙니다.');
   }else if(i===4){
    heading('05 / ENERGY RESULTS','연중 작동 키네틱 4종은 EUI가 증가했습니다.','257동 건물별 EUI 변화 중앙값 · 차폐 포함 · 음수=에너지 감소 / 양수=증가');
    const x0=1125,scale=390,max=Math.max(...TAGS.map(tag=>Math.abs(p.main[tag].e))),progress=S.playing?ramp(local,0,4):1;

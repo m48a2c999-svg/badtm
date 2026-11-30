@@ -37,7 +37,7 @@
 <div class="interpretation" id="interpretation"></div></section>
 <section class="handoff"><div><p class="eyebrow">PRESENT / SHARE</p><h2>발표 화면과 홈페이지에 바로 활용하세요.</h2><p>자동 재생은 데이터 → 모델 → 작동 → 결과의 순서로 진행됩니다.<br>영상에는 설명 자막과 선택 건물의 결과가 함께 들어갑니다.</p></div><div class="actions"><button id="record" disabled>↓ 60초 무음 영상 저장</button><button id="png" disabled>↓ 현재 장면 PNG</button><button id="csv" disabled>↓ 선택 건물 결과 CSV</button><button id="embed">〈/〉 홈페이지 삽입 코드</button><a id="video-ready" hidden download>↓ 녹화한 영상 다운로드</a><video id="video-preview" hidden controls playsinline aria-label="녹화한 시뮬레이션 영상 미리보기"></video></div></section>
 <details class="method"><summary>데이터 출처와 계산 범위</summary><div>
-<p><b>입력</b> buildings.csv의 위치·윤곽·높이·층수·연면적, alternatives.csv의 9개 대안. 창면적비 40%, U 3.24 W/m²·K, SHGC 0.39, VT 0.305는 공통 모델 가정입니다. 입면·차양의 상세 디자인은 실물 재현이 아닙니다.</p>
+<p><b>입력</b> buildings.csv의 위치·윤곽·높이·층수·연면적, alternatives.csv의 9개 대안. 창면적비 40%, U 3.24 W/m²·K, SHGC 0.39, VT 0.305는 공통 모델 가정입니다. 계산 모델에서 장치는 블라인드·수평 루버가 4개 입면, 수직 루버가 단변 2개 입면의 모든 층 창(층마다 입면 전체 길이의 띠창) 전체를 덮습니다(<a href="../#/alts">성능 개선안</a>). 이 화면의 입면·차양 모양은 설명용이며 실물 재현이 아닙니다.</p>
 <p><b>움직임</b> 기존 홈페이지의 NOAA 기반 태양 위치 및 ASHRAE 맑은 날 일사식을 사용합니다. 선택 입면 중앙에서 257동 표본 중 다른 건물의 직달 차폐를 판정합니다. 표본 밖 주변 건물·확산일사 차폐·실제 구름·열응답을 완전히 재현하지 않습니다. 이 간이 장면은 논문 수치의 계산 엔진이 아닙니다.</p>
 <p><b>연간 결과</b> results_257_cond.csv의 차폐 포함·제외 결과를 그대로 조회합니다. EUI는 연간 에너지원단위, 피크는 시간별 전력의 연간 최대값, UDI는 기준점 유용조도 시간 비율, 열쾌적은 PMV ±0.5 허용시간 비율입니다. 실측 오차·워밍업 미수렴·입력 가정의 한계가 남아 있어 상대 효과도 추가 검증이 필요합니다.</p>
 <p><b>해석</b> 난방·냉방·조명의 상충을 함께 봅니다. 작동 계절과 주변 차폐를 확인하고, 채광·쾌적·비용·구동 에너지를 검증한 뒤 적용 여부를 판단합니다. 작게 감소했다는 사실만으로 설치를 권장하지 않습니다.</p>
