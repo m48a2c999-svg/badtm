@@ -23,7 +23,7 @@ meta = [
     ('title_ko', '서울 업무시설 밀집지역 기존 건물의 외피 성능 개선에 따른 에너지 성능 평가 — 키네틱 파사드 적용 시뮬레이션을 중심으로 —'),
     ('title_en', 'Energy Performance Evaluation of Envelope Improvements for Existing Buildings in Office-Dense Areas of Seoul: A Simulation Study of Kinetic Facade Applications'),
     ('purpose', '본 연구는 서울 업무시설 밀집지역의 기존 건물을 대상으로 키네틱 파사드 및 외피 성능 개선안을 적용하고, 시뮬레이션을 통해 개선 전후의 에너지 성능 변화를 비교·평가하여 건물 조건에 따른 효과와 모델 결과에 근거한 적용 조건을 제시하는 데 목적이 있다.'),
-    ('author', '조승완 · 국민대학교 일반대학원 건축학과 박사과정 · 지도교수 박미예'),
+    ('author', '국민대학교 일반대학원 건축학과 박사학위논문 · 지도교수 박미예'),
     ('engine', 'EnergyPlus 23.2, 서울 TMYx 2011–2025, 계산 간격 10분, 연간 8,760시간'),
     ('prototype', 'DOE 대형 사무소 기준 모델(Deru et al., 2011): 창면적비 40%, 창 U 3.24 W/m²·K, SHGC 0.39, 가시광 투과율 0.305'),
     ('calibration', '기기 전력밀도 1.0, 냉동기 COP 배수 2.0; 보정용 31동으로 결정'),

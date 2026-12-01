@@ -25,7 +25,7 @@ export function createPaperRenderer(api,S){
    text('서울 업무시설 밀집지역',64,264,57,white,500);text('기존 건물의 외피 성능 개선 평가',64,338,57,white,500);
    const qs=['에너지·피크전력·채광·열쾌적은 얼마나 달라지는가?','고정형과 키네틱 파사드의 차이는 무엇에서 생기는가?','주변 차폐·평면 규모·층수는 적용 효과를 어떻게 바꾸는가?'];
    qs.forEach((q,k)=>{const y=472+k*92;text('0'+(k+1),68,y,30,gold,400,'left',mono);text(q,141,y,28,white);line2([141,y+27],[1120,y+27],'#29424e',1,.6);});
-   caption('01 / RESEARCH QUESTION','어떤 건물에서, 어떤 성능이, 얼마나 달라질까요?','조승완 · 국민대학교 건축학과 박사과정 · 지도교수 박미예 / 논문 핵심 요약');
+   caption('01 / RESEARCH QUESTION','어떤 건물에서, 어떤 성능이, 얼마나 달라질까요?','국민대학교 건축학과 박사학위논문 · 지도교수 박미예 / 논문 핵심 요약');
   }else if(i===1){
    city(2+local*.65,1,.12);ctx.fillStyle='#050c12e8';ctx.fillRect(45,142,620,620);
    text('YEOKSAM / FOUR BLOCKS',80,204,19,gold,400,'left',mono);text('257',72,397,158,white,300,'left',mono);text('동',415,392,46,muted);

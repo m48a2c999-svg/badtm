@@ -1,7 +1,7 @@
 import {regionAround} from '../lab/data-engine.mjs';
 import {clamp,mix,smooth,ramp,add,sub,mul,camera,rayHit,slatCorners,chapterAt} from './geometry.mjs';
 import {loadPaperData,CHAPTERS,chapterIndex} from './paper-data.mjs';
-import {createPaperRenderer} from './paper-scenes.mjs';
+import {createPaperRenderer} from './paper-scenes.mjs?v=202612020130';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const canvas=$('#film'),ctx=canvas.getContext('2d',{alpha:false}),W=1920,H=1080,DURATION=180;
 const C={white:'#e4e8e6',grey:'#78868e',gold:'#e7b881',cyan:'#9ed4d0'};
