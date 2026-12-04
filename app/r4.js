@@ -18,6 +18,12 @@ function r4Section() {
     { h: '가구(계산 대상 있음)', k: 'n_blocks', num: 1, f: (v, r) => `${v} (${r.n_blocks_target ?? '—'})` }, { h: '계산 대상', k: 'n', num: 1, f: (v, r) => `${v}동` }, { h: '주용도 업무', k: 'n_main_office', num: 1 },
     { h: '지상층 중앙값', k: 'floors_med', num: 1, f: v => num(v) + '층' }, { h: '평균 차폐각 중앙값', k: 'obstr_med', num: 1, f: v => num(v, 1) + '°' },
     { h: '적게/중간/많이 가려짐', k: 'n_low', num: 1, f: (v, r) => `${r.n_low} / ${r.n_mid} / ${r.n_high}` }, { h: '350 m 안 높이 없는 건물', k: 'nb_missing_pct', num: 1, f: v => num(v, 1) + '%' }], A, { nw: 1 })}
+  <h3>대상 구역의 위치와 범위</h3>
+  <p>네 지역의 대상 구역은 지구단위계획구역(도심·강남·여의도)과 용도지역(마포) 같은 법정 계획 경계로 정하였다. 강남의 대상 구역(테헤란로제2지구)은 테헤란로를 따라 역삼 4개 대블록을 지나므로 141동이 겹친다(원고 그림 4-1·7-1).</p>
+  <div class="grid g2">
+  <figure style="margin:6px 0"><a href="media/fig_location.png" target="_blank" rel="noopener"><img src="media/fig_location.png" alt="서울 안 계산 대상 지역 다섯 곳(역삼 4개 대블록, 도심, 강남, 여의도, 마포)의 위치" loading="lazy"></a><figcaption>그림 4-1. 계산 대상 지역의 위치(검은 면: 대상 구역, 지도 축척 그대로)</figcaption></figure>
+  <figure style="margin:6px 0"><a href="media/fig_area4_extent.png" target="_blank" rel="noopener"><img src="media/fig_area4_extent.png" alt="네 지역의 대상 구역 경계, 가구, 계산 대상 건물과 주변 건물" loading="lazy"></a><figcaption>그림 7-1. 네 지역의 대상 구역(점선)·가구·계산 대상 건물(짙은 색). (b)의 점선은 역삼 4개 대블록. 지도마다 축척이 다름</figcaption></figure>
+  </div>
   <h3>개선 전 상태와 실측 비교</h3>
   ${table([{ h: '지역', k: 'name' }, { h: '개선 전 EUI 중앙값', k: 'EUI0_med', num: 1, f: v => num(v, 1) }, { h: '지역 합산 EUI', k: 'EUI0_agg', num: 1, f: v => num(v, 2) },
     { h: '난방/냉방/조명(지역 합산)', k: 'heat0', num: 1, f: (v, r) => `${num(r.heat0, 1)} / ${num(r.cool0, 1)} / ${num(r.light0, 1)}` }, { h: 'UDI 비율', k: 'UDI0_med', num: 1, f: v => num(v, 1) + '%' },
