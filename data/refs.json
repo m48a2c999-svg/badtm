@@ -7,6 +7,12 @@
 },
 {
 "group": "국내 문헌",
+"text": "고예은, 오준걸. (2024). 오피스빌딩 창 유형에 따른 자연채광 성능과 에너지 소요량 관계. 한국생태환경건축학회 논문집(KIEAE Journal), 24(4), 81–88.",
+"url": "https://doi.org/10.12813/kieae.2024.24.4.081",
+"year": 2024
+},
+{
+"group": "국내 문헌",
 "text": "공동석, 김두환, 장용성, 허정호. (2014). 성능진단 데이터로 보정된 모델을 이용한 기존건축물의 에너지시뮬레이션 기법. 설비공학논문집, 26(5), 231–239.",
 "url": "https://doi.org/10.6110/KJACR.2014.26.5.231",
 "year": 2014
@@ -19,9 +25,15 @@
 },
 {
 "group": "국내 문헌",
-"text": "국토교통부. (2023). 건축물의 에너지절약설계기준(국토교통부고시 제2023-104호).",
+"text": "국토교통부. (2026). 건축물의 에너지절약설계기준(국토교통부고시 제2026-360호).",
 "url": "",
-"year": 2023
+"year": 2026
+},
+{
+"group": "국내 문헌",
+"text": "국토교통부, 산업통상자원부. (2024). 제로에너지건축물 인증 기준(국토교통부고시 제2024-893호, 산업통상자원부고시 제2024-208호).",
+"url": "",
+"year": 2024
 },
 {
 "group": "국내 문헌",
@@ -31,9 +43,33 @@
 },
 {
 "group": "국내 문헌",
+"text": "권주현, 노원채, 김지영, 오준걸. (2021). 테헤란로 오피스빌딩 입면유형에 따른 전기에너지사용량 특성. 도시연구, 20, 81–111.",
+"url": "https://doi.org/10.34165/urbanr.2021..20.81",
+"year": 2021
+},
+{
+"group": "국내 문헌",
+"text": "권주현, 오준걸. (2020). 오피스빌딩 리모델링을 위한 도로 폭별 건물 규모 증가에 따른 냉난방에너지 소요량 분석. 한국생태환경건축학회 논문집(KIEAE Journal), 20(4), 53–58.",
+"url": "https://doi.org/10.12813/kieae.2020.20.4.053",
+"year": 2020
+},
+{
+"group": "국내 문헌",
+"text": "권주현, 오준걸. (2024). 오피스빌딩의 수직·수평 증축 리모델링을 위한 건물 탄소배출량과 에너지소요량 관계 분석. 한국생태환경건축학회 논문집(KIEAE Journal), 24(4), 89–97.",
+"url": "https://doi.org/10.12813/kieae.2024.24.4.089",
+"year": 2024
+},
+{
+"group": "국내 문헌",
 "text": "권혁주, 이금호, 이광호. (2017). 창면적비 및 향변화에 따른 슬랫형 블라인드의 최적각도 제어 알고리즘 산출 및 비교분석. 한국생태환경건축학회 논문집(KIEAE Journal), 17(4), 75–81.",
 "url": "https://doi.org/10.12813/kieae.2017.17.4.075",
 "year": 2017
+},
+{
+"group": "국내 문헌",
+"text": "그린리모델링창조센터. (2026). 2026년 공공건축물 그린리모델링 2.0 지원사업 가이드라인. 국토안전관리원.",
+"url": "",
+"year": 2026
 },
 {
 "group": "국내 문헌",
@@ -64,6 +100,18 @@
 "text": "김진아, 윤성환. (2013). 블라인드형 외부차양의 종류 및 반사율에 따른 건물에너지 저감효과 분석. 한국태양에너지학회 논문집, 33(2), 28–34.",
 "url": "https://doi.org/10.7836/kses.2013.33.2.028",
 "year": 2013
+},
+{
+"group": "국내 문헌",
+"text": "노원채, 오준걸. (2022). 테헤란로 오피스빌딩 리모델링을 위한 에너지소요량 최적화 방안. 한국산학기술학회논문지, 23(5), 564–571.",
+"url": "https://doi.org/10.5762/KAIS.2022.23.5.564",
+"year": 2022
+},
+{
+"group": "국내 문헌",
+"text": "서울특별시. (2026). 건물에너지 신고·등급제 안내. 서울특별시 환경분야 누리집.",
+"url": "https://news.seoul.go.kr/env/?p=569549",
+"year": 2026
 },
 {
 "group": "국내 문헌",
@@ -138,10 +186,22 @@
 "year": 2023
 },
 {
+"group": "국내 문헌",
+"text": "황정윤, 임도훈, 김가은, 임현우. (2024). 자연 채광 및 환기를 위한 실시간 제어 키네틱 파사드 시스템 설계 및 적용 가능성 검토. 한국태양에너지학회 논문집, 44(1), 1–19.",
+"url": "https://doi.org/10.7836/kses.2024.44.1.001",
+"year": 2024
+},
+{
 "group": "국외 문헌",
 "text": "Ahn, K., Shin, H., & Park, C. (2019). Energy analysis of 4625 office buildings in South Korea. Energies, 12(6), 1114.",
 "url": "https://doi.org/10.3390/en12061114",
 "year": 2019
+},
+{
+"group": "국외 문헌",
+"text": "Alaidroos, A., & Mardenli, D. (2026). Climate dependence of the cooling energy, circadian lighting trade-off in dynamically controlled hospital glazing and shading: A three-climate study. Journal of Daylighting, 13(2), 793–808.",
+"url": "https://doi.org/10.15627/jd.2026.42",
+"year": 2026
 },
 {
 "group": "국외 문헌",
@@ -247,6 +307,12 @@
 },
 {
 "group": "국외 문헌",
+"text": "Brzezicki, M. (2026). Daylight evaluation of static and kinetic horizontal shading systems for sustainable visual comfort: Experimental illuminance measurements and calibrated simulation. Sustainability, 18(6), 3052.",
+"url": "https://doi.org/10.3390/su18063052",
+"year": 2026
+},
+{
+"group": "국외 문헌",
 "text": "Carlucci, S., Causone, F., De Rosa, F., & Pagliano, L. (2015). A review of indices for assessing visual comfort with a view to their use in optimization processes to support building integrated design. Renewable and Sustainable Energy Reviews, 47, 1016–1033.",
 "url": "https://doi.org/10.1016/j.rser.2015.03.062",
 "year": 2015
@@ -286,6 +352,12 @@
 "text": "Choi, S.-J., Lee, D.-S., & Jo, J.-H. (2017). Method of deriving shaded fraction according to shading movements of kinetic façade. Sustainability, 9(8), 1449.",
 "url": "https://doi.org/10.3390/su9081449",
 "year": 2017
+},
+{
+"group": "국외 문헌",
+"text": "Çınar, Z. (2026). From retrofitting to adaptive fitting: Time scale and locus of change capacity in adaptive and demountable building envelopes. Biomimetics, 11(10), 746.",
+"url": "https://doi.org/10.3390/biomimetics11100746",
+"year": 2026
 },
 {
 "group": "국외 문헌",
@@ -385,9 +457,21 @@
 },
 {
 "group": "국외 문헌",
+"text": "Ghidini, A. C., Österreicher, D., & Matheou, M. (2026). Multi-criteria performance assessment of an adaptive kinetic photovoltaic shading system. Frontiers in Built Environment, 12, 1788657.",
+"url": "https://doi.org/10.3389/fbuil.2026.1788657",
+"year": 2026
+},
+{
+"group": "국외 문헌",
 "text": "Ghofrani, A., Nazemi, S. D., & Jafari, M. (2019). HVAC load synchronization in smart building communities. Sustainable Cities and Society, 51, 101741.",
 "url": "https://doi.org/10.1016/j.scs.2019.101741",
 "year": 2019
+},
+{
+"group": "국외 문헌",
+"text": "Haghighi, M., & Shimul, S. A. (2026). Adaptive facades and intelligent window technologies: Technological developments, performance strategies, and future directions. Buildings, 16(22), 4542.",
+"url": "https://doi.org/10.3390/buildings16224542",
+"year": 2026
 },
 {
 "group": "국외 문헌",
@@ -625,6 +709,12 @@
 },
 {
 "group": "국외 문헌",
+"text": "Özkan, B., & Bozkurt, E. (2026). Energy performance of exterior textile shading under seasonal solar and temperature–radiation threshold control. Buildings, 16(23), 4877.",
+"url": "https://www.mdpi.com/2075-5309/16/23/4877",
+"year": 2026
+},
+{
+"group": "국외 문헌",
 "text": "Pisello, A. L., Castaldo, V. L., Poli, T., & Cotana, F. (2014). Simulating the thermal-energy performance of buildings at the urban scale: Evaluation of inter-building effects in different urban configurations. Journal of Urban Technology, 21(1), 3–20.",
 "url": "https://doi.org/10.1080/10630732.2014.884386",
 "year": 2014
@@ -688,6 +778,12 @@
 "text": "Somfy. (2017). J4 WT / J4 WT PROTECT range technical data sheet (DOC 120779/002). Somfy Activités SA.",
 "url": "",
 "year": 2017
+},
+{
+"group": "국외 문헌",
+"text": "Sommese, F., & Attia, S. (2026). Overheating resilience of shading systems across climates: A systematic evidence synthesis using a multiscale KPI framework. Atmosphere, 17(10), 984.",
+"url": "https://doi.org/10.3390/atmos17100984",
+"year": 2026
 },
 {
 "group": "국외 문헌",
@@ -795,6 +891,12 @@
 "group": "국외 문헌",
 "text": "Zhou, Y., Wang, C., Wang, W., Li, Z., Lu, Y., Admassie, S., & Tso, C. Y. (2026). Performance assessment of passive building envelope considering microclimate and shadows in urban context. Renewable Energy, 259, 125085.",
 "url": "https://doi.org/10.1016/j.renene.2025.125085",
+"year": 2026
+},
+{
+"group": "국외 문헌",
+"text": "Ziaee, N., & Ghiai, M. (2026). Comparing daylight performance of dynamic and static shadings in office façades across multiple U.S. cities with various sky conditions. Scientific Reports, 16, 14461.",
+"url": "https://doi.org/10.1038/s41598-026-44644-9",
 "year": 2026
 }
 ]
