@@ -216,13 +216,19 @@ def build(name, scen, run_weather=True, extra_outputs=True):
             else:
                 # Fenestration: 0 type,1 name,2 type,3 constr,4 bsurf,5 obc,6 viewfactor,7 frame,8 multiplier,9 nverts, xyz
                 start = 10
-            wwr = scen.get('wwr')
+            wwr = scen.get('wwr'); wwr_h = scen.get('wwr_head')
             for k in range(start, len(o), 3):
                 x, y, z = float(o[k]), float(o[k + 1]), float(o[k + 2])
                 if wwr and o[0] == 'FenestrationSurface:Detailed':
                     zf = z - (zone_ref_z[bnd] if bnd else 0.0)  # height above reference floor
                     hwin = wwr * FH0
                     lo, hi = 0.1, 0.1 + hwin
+                    z = (zone_ref_z[bnd] if bnd else 0.0) + (lo if zf < 1.7 else hi)
+                elif wwr_h and o[0] == 'FenestrationSurface:Detailed':
+                    # 2026-12-06 창면적비 민감도: 창 머리 높이(2.5 m)를 그대로 두고 창 밑 높이만 바꿈 (기준 0.9146~2.5 m = 40%)
+                    zf = z - (zone_ref_z[bnd] if bnd else 0.0)
+                    hwin = wwr_h * FH0
+                    hi = 2.5; lo = max(0.05, hi - hwin)
                     z = (zone_ref_z[bnd] if bnd else 0.0) + (lo if zf < 1.7 else hi)
                 x = pmap(x, LX0, Lx)
                 y = pmap(y, LY0, Ly)

@@ -30,6 +30,7 @@ def zscen(name,tag):
         elif var.startswith('FH'): sc['fill_h']=float(var[2:])           # 2026-11-17 B2: 높이 자료 없는 주변 건물의 보완 높이(m)
         elif var=='GLC': sc['glz']=(2.70,0.70,0.78)                       # 2026-11-17 B3: 투명 복층 수준 창(LE는 저방사 복층 수준)
         elif var.startswith('SZ'): sc['szf']=int(var[2:])/100             # 2026-11-17 B1: 공조 용량 크기 계수 배수(SZ090, SZ110)
+        elif var in ('W30','W60'): sc['wwr_head']=int(var[1:])/100      # 2026-12-06: 창면적비 30%·60%(기준 40%), 창 머리 높이 유지
         elif var.startswith('T'): sc['timestep']=int(var[1:])
         else: raise KeyError(var)
         return sc
