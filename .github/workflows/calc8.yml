@@ -1,9 +1,9 @@
-name: calc7
+name: calc8
 on:
   push:
-    branches: [calc7]
+    branches: [calc8]
 concurrency:
-  group: calc7
+  group: calc8
   cancel-in-progress: true
 permissions:
   contents: write
@@ -32,6 +32,6 @@ jobs:
       - name: run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PF: res7
-          SF: shard7
+          PF: res8
+          SF: shard8
         run: bash calc/run_shard.sh ${{ matrix.shard }}
