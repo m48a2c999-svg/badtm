@@ -182,7 +182,7 @@ class Doc:
     def finish(self, cols, title):
         new = self.sect(cols, cont=True)
         self.final.getparent().replace(self.final, new); self.final = new
-        cp = self.doc.core_properties; cp.title = title; cp.author = '' if BLIND else os.environ.get('AUTHOR_META', '조승완, 박미애'); cp.last_modified_by = ''; cp.comments = ''
+        cp = self.doc.core_properties; cp.title = title; cp.author = '' if BLIND else os.environ.get('AUTHOR_META', '조승완, 박미예'); cp.last_modified_by = ''; cp.comments = ''
         self.doc.save(OUT)
 
 

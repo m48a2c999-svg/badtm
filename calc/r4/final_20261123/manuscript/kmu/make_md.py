@@ -5,7 +5,7 @@ for ln in open('front.txt').read().split('\n'):
     if ln.strip() and cur: F[cur].append(ln.strip())
 o=['# 서울 업무시설 밀집지역 기존 건물의 외피 성능 개선에 따른 에너지 성능 평가','## — 키네틱 파사드 적용 시뮬레이션을 중심으로 —','',
    'Energy Performance Evaluation of Envelope Improvements for Existing Buildings in Office-Dense Areas of Seoul — A Simulation Study of Kinetic Facade Applications','',
-   '박사학위논문 · 국민대학교 일반대학원 건축학과 · 조승완 · 지도교수 박미애','',
+   '박사학위논문 · 국민대학교 일반대학원 건축학과 · 조승완 · 지도교수 박미예','',
    '> 본 md는 텍스트 확인용이다. 제출본은 같은 폴더의 docx·pdf(B5, 그림·표 포함)이다.','','# 국문요약','']
 o+= [p+'\n' for p in F['ABSKO']]+[F['KWKO'][0],'']
 def conv(fn):
