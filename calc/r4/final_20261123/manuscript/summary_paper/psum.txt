@@ -19,7 +19,7 @@ Kinetic Facade, Exterior Shading, Envelope Improvement, Existing Office Building
 키네틱 파사드, 외부 차양, 외피 성능 개선, 기존 업무시설, 주변 건물 차폐, 다수 건물 에너지 모델
 @FOOT
 * 국민대학교 일반대학원 건축학과 박사과정 (Ph.D. Candidate, Dept. of Architecture, Graduate School, Kookmin University; e-mail: m48a2c999@gmail.com)
-이 글은 조승완의 국민대학교 박사학위논문 「서울 업무시설 밀집지역 기존 건물의 외피 성능 개선에 따른 에너지 성능 평가 — 키네틱 파사드 적용 시뮬레이션을 중심으로 —」(지도교수 박미애)를 학술논문 형식으로 요약한 것으로, 학술지에 게재된 논문이 아니다. 모든 수치는 EnergyPlus 시뮬레이션 값이며, 표·그림 번호는 이 요약본의 번호이다.
+이 글은 조승완의 국민대학교 박사학위논문 「서울 업무시설 밀집지역 기존 건물의 외피 성능 개선에 따른 에너지 성능 평가 — 키네틱 파사드 적용 시뮬레이션을 중심으로 —」(지도교수 박미예)를 학술논문 형식으로 요약한 것으로, 학술지에 게재된 논문이 아니다. 모든 수치는 EnergyPlus 시뮬레이션 값이며, 표·그림 번호는 이 요약본의 번호이다.
 @BODY
 # 1. 서론
 ## 1.1 연구의 배경
