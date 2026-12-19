@@ -2,33 +2,34 @@
  "n_pop_items": 10251,
  "n_pop_lots": 9847,
  "n_geocoded": 9838,
- "n_targets": 7073,
+ "n_targets": 7865,
  "n_osm": 274757,
  "fp_lot_sources": {
-  "nb": 57076,
-  "r4cache": 0
+  "nb": 86170,
+  "r4cache": 0,
+  "prev": 7064
  },
- "nbh_prev": 0,
- "nbh_now": 57076,
+ "nbh_prev": 57076,
+ "nbh_now": 143246,
  "height_src_all": {
-  "없음": 156192,
-  "OSM 층수×3.6": 27145,
-  "OSM 높이": 38004,
-  "대장 높이": 36358,
-  "OSM 높이(부분 윤곽)": 163,
-  "대장 층수×3.6": 16436,
-  "대장 높이(부분 윤곽)": 316,
-  "OSM 층수×3.6(부분 윤곽)": 111,
+  "없음": 98735,
+  "대장 높이": 89281,
+  "OSM 층수×3.6": 17126,
+  "OSM 높이": 25103,
+  "대장 층수×3.6": 43873,
+  "OSM 높이(부분 윤곽)": 166,
+  "대장 높이(부분 윤곽)": 321,
+  "OSM 층수×3.6(부분 윤곽)": 120,
   "대장 층수×3.6(부분 윤곽)": 32
  },
  "v707": {
   "n": 707,
   "in_osm": 707,
-  "survey_target": 670,
-  "spearman": 0.9862,
-  "diff_median": 0.02,
-  "diff_abs_p50": 0.26,
-  "diff_abs_p90": 1.844,
-  "same_tertile": 0.9349
+  "survey_target": 685,
+  "spearman": 0.9853,
+  "diff_median": 0.04,
+  "diff_abs_p50": 0.28,
+  "diff_abs_p90": 2.038,
+  "same_tertile": 0.925
  }
 }
