@@ -12,17 +12,33 @@ from common_s import K2, STATS, LimitReached, http, jload, jsave, hide
 from load import load_titles, load_osm, is_main, is_office_any, flr, vcentroid, lotkey
 T0 = time.time(); MODE = sys.argv[1]
 GD = os.environ.get('GEO_DIR', '/tmp/geo'); os.makedirs(GD, exist_ok=True)
-NB_MAX = int(os.environ.get('NB_MAX', '95000')); NTH = int(os.environ.get('GEO_THREADS', '4'))
+NB_MAX = int(os.environ.get('NB_MAX', '95000')); NTH = int(os.environ.get('GEO_THREADS', '16'))
 H = {'Authorization': 'KakaoAK ' + K2}
 BJD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seoul_bjd.json'), encoding='utf-8'))
 NAME2CODE = {(d['gu'], d['dong']): d['code'] for d in BJD}
 LOCK = threading.Lock(); STOP = threading.Event()
 
+import requests
+TL = threading.local()
+DEADLINE = T0 + 60 * float(os.environ.get('GEO_MINUTES', '120'))
 def kget(url):
-    if STOP.is_set(): raise LimitReached('stopped')
-    x = http(url, H)
-    with LOCK: STATS['kakao'] += 1
-    return json.loads(x)
+    if STOP.is_set() or time.time() > DEADLINE: raise LimitReached('stopped')
+    sess = getattr(TL, 's', None)
+    if sess is None: sess = TL.s = requests.Session(); sess.headers.update(H)   # 스레드마다 연결 재사용(keep-alive)
+    last = None
+    for k in range(3):
+        try:
+            r = sess.get(url, timeout=20)
+            with LOCK: STATS['kakao'] += 1
+            if r.status_code == 429: raise LimitReached(hide(f'HTTP 429 {r.text[:200]}'))
+            if r.status_code in (401, 403): raise RuntimeError(hide(f'HTTP {r.status_code} {r.text[:200]}'))
+            if r.status_code == 200: return r.json()
+            last = f'HTTP {r.status_code}'
+        except (LimitReached, RuntimeError): raise
+        except Exception as e: last = repr(e)[:120]
+        time.sleep(1 + k)
+    with LOCK: STATS['errors'] += 1
+    raise RuntimeError(hide(str(last)))
 
 def addr_search(q):
     j = kget('https://dapi.kakao.com/v2/local/search/address.json?' + urllib.parse.urlencode({'query': q, 'analyze_type': 'exact'}))
@@ -47,10 +63,10 @@ def rev(lon, lat):
 def run_pool(fn, jobs, store, label, every=5000):
     n = 0
     def one(j):
-        for t in range(2):
+        for t in range(4):
             try: return j[0], fn(*j[1:])
             except LimitReached as e:
-                if t == 0 and not STOP.is_set(): time.sleep(15); continue
+                if t < 3 and not STOP.is_set() and time.time() < DEADLINE: time.sleep(15 * 2 ** t); continue   # 초당 제한일 수 있으므로 기다렸다 다시
                 STOP.set(); return j[0], LimitReached(hide(e))
             except Exception as e: return j[0], RuntimeError(hide(e)[:120])
     with ThreadPoolExecutor(NTH) as ex:
@@ -92,7 +108,7 @@ else:
     run_pool(rev, [(B[i]['id'], C[i][0], C[i][1]) for i in todo], N, 'nb', every=10000); jsave(npth, N)
     status.update(n_osm=len(B), n_need=len(need), n_need_no_osm_h=sum(1 for i in need if noh(i)), done=sum(1 for i in need if B[i]['id'] in N),
                   done_no_osm_h=sum(1 for i in need if noh(i) and B[i]['id'] in N), complete=all(B[i]['id'] in N for i in need))
-if STOP.is_set(): status['limit'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
+if STOP.is_set() or time.time() > DEADLINE: status['limit'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
 status['kakao_calls'] = STATS['kakao']; status['errors'] = STATS['errors']; status['minutes'] = round((time.time() - T0) / 60, 1)
 sp = os.path.join(GD, 'geo_status.json'); S = jload(sp, {}) or {}; S[MODE] = status; json.dump(S, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('geo status', json.dumps(status, ensure_ascii=False), flush=True)
