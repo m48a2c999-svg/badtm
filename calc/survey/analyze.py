@@ -79,5 +79,10 @@ if os.path.exists(tp):
             m = [x for x in TG if x['osm_id'] in (r['osm_id'], r.get('osm_id_area4'))]
             fill[r['id']] = dict(name=r['name'], useAprDay=m[0]['useAprDay'] if m else '', lot=m[0]['lot'] if m else '', bldNm=m[0]['bldNm'] if m else '')
         S['v707']['approval_fill'] = fill
+ssp = os.path.join(OUT, 'shade_summary.json')
+if os.path.exists(ssp):
+    SS = json.load(open(ssp, encoding='utf-8')); S['v707_check'] = SS.get('v707', {}); S['shade_run'] = {k: v for k, v in SS.items() if k != 'v707'}
+gsp = os.path.join(OUT, 'geo_status.json')
+if os.path.exists(gsp): S['geo_status'] = json.load(open(gsp, encoding='utf-8'))
 json.dump(S, open(os.path.join(OUT, 'analysis.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps({k: (v if k != 'shade_gu' else '...') for k, v in S.items()}, ensure_ascii=False, indent=1)[:6000])
