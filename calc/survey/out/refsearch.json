@@ -1,0 +1,442 @@
+[
+ {
+  "ref": "국토교통부, 한국부동산원. (2026). 상업용부동산 임대동향조사(국가승인통계 승인번호 제408001호). 한국부동산원 부동산통계정보시스템(R-ONE).",
+  "title": "상업용부동산 임대동향조사(국가승인통계 승인번호 제408001호)",
+  "best": {
+   "doi": "10.7465/jkdi.2026.37.2.253",
+   "title": "On the seasonal adjustment of Korea housing price index of Korea real estate board",
+   "year": "2026",
+   "container": "Journal of the Korean Data And Information Science Society",
+   "sim": 0.0
+  }
+ },
+ {
+  "ref": "그린리모델링창조센터. (2026). 2026년 공공건축물 그린리모델링 2.0 지원사업 가이드라인. 국토안전관리원.",
+  "title": "2026년 공공건축물 그린리모델링 2.0 지원사업 가이드라인",
+  "best": {
+   "doi": "10.12813/kieae.2023.23.6.045",
+   "title": "Enhancing Green Remodeling Institutional System Improvements in Public Buildings through FGI Analysis",
+   "year": "2023",
+   "container": "KIEAE Journal",
+   "sim": 0.0
+  }
+ },
+ {
+  "ref": "서울특별시. (2026). 건물에너지 신고·등급제 안내. 서울특별시 환경분야 누리집. https://news.seoul.go.kr/env/?p=569549",
+  "title": "건물에너지 신고·등급제 안내",
+  "best": {
+   "doi": "10.35979/alj.2018.05.53.51",
+   "title": "Legal Review of Seoul Metropolitan City’s Autonomy Charter Ordinance",
+   "year": "2018",
+   "container": "ADMINISTRATIVE LAW JOURNAL",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "윤경, 박두용, 윤갑천, 김영민, 김영섭, 김강수. (2016). 회수기간을 고려한 기존건축물의 외피 및 열원설비 리모델링 최적 설계안 선정에 관한 연구. 한국건축친환경설비학회 논문집, 10(2), 130–137.",
+  "title": "회수기간을 고려한 기존건축물의 외피 및 열원설비 리모델링 최적 설계안 선정에 관한 연구",
+  "best": {
+   "doi": "10.7846/jkosmee.2016.19.1.1",
+   "title": "Optimum Selection of BWMS type by AHP for BWMS Development",
+   "year": "2016",
+   "container": "Journal of the Korean Society for Marine Environment and Energy",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "윤영일, 송정석, 이효원. (2011). 농어촌주택 표준설계의 유용조도 분석에 관한 연구 – 기상데이터 기반 동적 자연채광 시뮬레이션을 기반으로 –. 한국생태환경건축학회 논문집(KIEAE Journal), 11(1), 47–55.",
+  "title": "농어촌주택 표준설계의 유용조도 분석에 관한 연구 – 기상데이터 기반 동적 자연채광 시뮬레이션을 기반으로 –",
+  "best": {
+   "doi": "10.12813/kieae.2013.13.6.077",
+   "title": "A Study on the Window Planning of School Building Using ECOTECT Simulation -By Dynamic Daylight Simulation Using Weather Data-",
+   "year": "2013",
+   "container": "Journal of the Korea Institute of Ecological Architecture and Environment",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "이소연, 강재식, 김강수. (2010). 주거건물용 이중외피 시스템의 블라인드 조절에 따른 에너지 성능평가에 관한 연구. 한국태양에너지학회 논문집, 30(6), 1–9.",
+  "title": "주거건물용 이중외피 시스템의 블라인드 조절에 따른 에너지 성능평가에 관한 연구",
+  "best": {
+   "doi": "10.5659/jaik_pd.2014.30.11.177",
+   "title": "An Experimental Study on Thermal Performance of Double Skin Facade in Residential Buildings",
+   "year": "2014",
+   "container": "Journal of the architectural institute of Korea planning &amp; design",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "장윤배, 이성룡. (2001). 천공차폐율 계산모형 개발에 관한 연구. 국토계획, 36(5), 125–137.",
+  "title": "천공차폐율 계산모형 개발에 관한 연구",
+  "best": {
+   "doi": "10.17232/kset.7.1.111",
+   "title": "원격교육용 CAL 코스웨어 개발에 관한 연구",
+   "year": "1991",
+   "container": "Journal of Educational Technology",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "정회영, 김강수. (2010). 베네시안 블라인드 슬랫 조절에 따른 작업면 빛환경 향상 방안에 관한 연구. 대한건축학회논문집 계획계, 26(12), 279–286.",
+  "title": "베네시안 블라인드 슬랫 조절에 따른 작업면 빛환경 향상 방안에 관한 연구",
+  "best": {
+   "doi": "10.32780/ktidoi.2019.44.3.21",
+   "title": "관광객 유형에 따른 음식관광 활성화 방안에 관한 연구: 기장군을 중심으로",
+   "year": "2019",
+   "container": "Tourism Research",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "최동탁, 박상원, 백용규. (2016). 도심지 내 인근 건축물의 일사차폐를 고려한 냉방부하 및 에너지사용량 변화에 관한 연구. 대한건축학회 학술발표대회 논문집, 36(2), 551–556.",
+  "title": "도심지 내 인근 건축물의 일사차폐를 고려한 냉방부하 및 에너지사용량 변화에 관한 연구",
+  "best": {
+   "doi": "10.3741/jkwra.2014.47.5.447",
+   "title": "A Study on the Changes of Return Period Considering Nonstationarity of Rainfall Data",
+   "year": "2014",
+   "container": "Journal of Korea Water Resources Association",
+   "sim": 0
+  }
+ },
+ {
+  "ref": "한국에너지공단. (2025). 제로에너지건축물 통합 인증시스템 자주 묻는 질문: 1차에너지 환산계수. https://zeb.energy.or.kr/BC/BC07/BC07_01_001.do",
+  "title": "제로에너지건축물 통합 인증시스템 자주 묻는 질문: 1차에너지 환산계수",
+  "best": {
+   "doi": "10.6110/kjacr.2023.35.9.451",
+   "title": "Analysis of Prior Research to Establish a Technology Roadmap of Active Systems for Zero Energy Building/House (ZEB/H): The Last Decade of International Research",
+   "year": "2023",
+   "container": "Korean Journal of Air-Conditioning and Refrigeration Engineering",
+   "sim": 0.0
+  }
+ },
+ {
+  "ref": "ASHRAE. (2005). 2005 ASHRAE handbook—Fundamentals (SI ed.). American Society of Heating, Refrigerating and Air-Conditioning Engineers.",
+  "title": "2005 ASHRAE handbook—Fundamentals (SI ed.)",
+  "best": {
+   "doi": "10.2172/7074314",
+   "title": "ASHRAE special project No. 22 Task 4. Final report",
+   "year": "1980",
+   "container": "",
+   "sim": 0.27
+  }
+ },
+ {
+  "ref": "ASHRAE. (2014). ASHRAE Guideline 14-2014: Measurement of energy, demand, and water savings. American Society of Heating, Refrigerating and Air-Conditioning Engineers.",
+  "title": "ASHRAE Guideline 14-2014: Measurement of energy, demand, and water savings",
+  "best": {
+   "doi": "10.1128/9781555817985.ch77",
+   "title": "American Society of Heating, Refrigerating and Air-conditioning Engineers Guideline 12-2000: Minimizing the Risk of Legionellosis Associated with Building Water Systems",
+   "year": "2014",
+   "container": "Legionella",
+   "sim": 0.33
+  }
+ },
+ {
+  "ref": "British Standards Institution [BSI]. (2015). BS EN 13659:2015 Shutters and external venetian blinds — Performance requirements including safety. BSI.",
+  "title": "BS EN 13659:2015 Shutters and external venetian blinds — Performance requirements including safety",
+  "best": {
+   "doi": "10.3403/03067725u",
+   "title": "Shutters and external venetian blinds. Performance requirements including safety",
+   "year": "",
+   "container": "",
+   "sim": 0.916
+  }
+ },
+ {
+  "ref": "Deru, M., Field, K., Studer, D., Benne, K., Griffith, B., Torcellini, P., Liu, B., Halverson, M., Winiarski, D., Rosenberg, M., Yazdanian, M., Huang, J., & Crawley, D. (2011). U.S. Department of Energy commercial reference building models of the national building stock (NREL/TP-5500-46861). National Renewable Energy Laboratory. https://www.osti.gov/biblio/1009264",
+  "title": "U.S",
+  "best": {
+   "doi": "10.2172/859418",
+   "title": "Procedure for Measuring and Reporting Commercial Building Energy Performance",
+   "year": "2005",
+   "container": "",
+   "sim": 0.057
+  }
+ },
+ {
+  "ref": "Duffie, J. A., & Beckman, W. A. (2013). Solar engineering of thermal processes (4th ed.). Wiley.",
+  "title": "Solar engineering of thermal processes (4th ed.)",
+  "best": {
+   "doi": "10.1002/9781118671603",
+   "title": "Solar Engineering of Thermal Processes",
+   "year": "2013",
+   "container": "",
+   "sim": 0.932
+  }
+ },
+ {
+  "ref": "El Geresi, S. Y., & Abu-Hijleh, B. (2013). The energy saving potential of using the optimum external fixed louvers configurations in an office building in UAE climate condition (Paper 53). In SB13 Dubai: Advancing the Green Agenda. https://www.irbnet.de/daten/iconda/CIB_DC26855.pdf",
+  "title": "The energy saving potential of using the optimum external fixed louvers configurations in an office building in UAE climate condition (Paper 53)",
+  "best": {
+   "doi": "10.1016/j.enbuild.2010.05.024",
+   "title": "The energy savings potential of using dynamic external louvers in an office building",
+   "year": "2010",
+   "container": "Energy and Buildings",
+   "sim": 0.674
+  }
+ },
+ {
+  "ref": "El Kontar, R., Polly, B., Charan, T., Fleming, K., Moore, N., Long, N., & Goldwasser, D. (2020). URBANopt: An open-source software development kit for community and urban district energy modeling (Preprint, NREL/CP-5500-76781). In 2020 Building Performance Analysis Conference and SimBuild.",
+  "title": "URBANopt: An open-source software development kit for community and urban district energy modeling (Preprint, NREL/CP-5500-76781)",
+  "best": {
+   "doi": "10.26868/25746308.2020.c035",
+   "title": "URBANopt: An Open-Source Software Development Kit for Community and Urban District Energy Modeling",
+   "year": "2020",
+   "container": "ASHRAE/IBPSA-USA Building Simulation Conference",
+   "sim": 0.88
+  }
+ },
+ {
+  "ref": "Ellis, P. G., & Torcellini, P. A. (2005). Simulating tall buildings using EnergyPlus (NREL/CP-550-38133). In Proceedings of Building Simulation 2005: 9th Conference of IBPSA, Montréal.",
+  "title": "Simulating tall buildings using EnergyPlus (NREL/CP-550-38133)",
+  "best": {
+   "doi": "10.26868/25222708.2021.30174",
+   "title": "Simulating thermal resilience of buildings and their influence by urban microclimate using EnergyPlus",
+   "year": "2021",
+   "container": "Building Simulation Conference Proceedings",
+   "sim": 0.539
+  }
+ },
+ {
+  "ref": "European Committee for Standardization [CEN]. (2001). EN 13125:2001 Shutters and blinds — Additional thermal resistance — Allocation of a class of air permeability to a product. CEN.",
+  "title": "EN 13125:2001 Shutters and blinds — Additional thermal resistance — Allocation of a class of air permeability to a product",
+  "best": {
+   "doi": "10.3403/02282914",
+   "title": "Shutters and blinds. Additional thermal resistance. Allocation of a class of air permeability to a product",
+   "year": "",
+   "container": "",
+   "sim": 0.942
+  }
+ },
+ {
+  "ref": "European Committee for Standardization [CEN]. (2013). EN 1932:2013 External blinds and shutters — Resistance to wind loads — Method of testing and performance criteria. CEN.",
+  "title": "EN 1932:2013 External blinds and shutters — Resistance to wind loads — Method of testing and performance criteria",
+  "best": {
+   "doi": "10.3403/30241843",
+   "title": "External blinds and shutters. Resistance to wind loads. Method of testing and performance criteria",
+   "year": "",
+   "container": "",
+   "sim": 0.943
+  }
+ },
+ {
+  "ref": "European Committee for Standardization [CEN]. (2021). EN 12464-1:2021 Light and lighting — Lighting of work places — Part 1: Indoor work places. CEN.",
+  "title": "EN 12464-1:2021 Light and lighting — Lighting of work places — Part 1: Indoor work places",
+  "best": {
+   "doi": "10.3403/30206727",
+   "title": "Light and lighting. Lighting of work places",
+   "year": "",
+   "container": "",
+   "sim": 0.686
+  }
+ },
+ {
+  "ref": "Fanger, P. O. (1970). Thermal comfort: Analysis and applications in environmental engineering. Danish Technical Press.",
+  "title": "Thermal comfort: Analysis and applications in environmental engineering",
+  "best": {
+   "doi": "10.1016/s0003-6870(72)80074-7",
+   "title": "Thermal comfort: Analysis and applications in environmental engineering",
+   "year": "1972",
+   "container": "Applied Ergonomics",
+   "sim": 1.0
+  }
+ },
+ {
+  "ref": "Hoffmann, S., & Lee, E. S. (2015). Potential energy savings with exterior shades in large office buildings and the impact of discomfort glare. In 4th Building Enclosure Science & Technology Conference (BEST4), Kansas City, MO (LBNL-187170; OSTI 1248922).",
+  "title": "Potential energy savings with exterior shades in large office buildings and the impact of discomfort glare",
+  "best": {
+   "doi": "10.2172/1248922",
+   "title": "Potential energy savings with exterior shades in large office buildings and the impact of discomfort glare",
+   "year": "2015",
+   "container": "",
+   "sim": 1.0
+  }
+ },
+ {
+  "ref": "Illuminating Engineering Society [IES]. (2012). LM-83-12 Approved method: IES spatial daylight autonomy (sDA) and annual sunlight exposure (ASE). Illuminating Engineering Society.",
+  "title": "LM-83-12 Approved method: IES spatial daylight autonomy (sDA) and annual sunlight exposure (ASE)",
+  "best": {
+   "doi": "10.1080/00994480.1990.10747956",
+   "title": "IES Approved Method for Total and Diffuse Reflectometry",
+   "year": "1990",
+   "container": "Journal of the Illuminating Engineering Society",
+   "sim": 0.384
+  }
+ },
+ {
+  "ref": "International Organization for Standardization [ISO]. (2005). ISO 7730:2005 Ergonomics of the thermal environment — Analytical determination and interpretation of thermal comfort using calculation of the PMV and PPD indices and local thermal comfort criteria. ISO.",
+  "title": "ISO 7730:2005 Ergonomics of the thermal environment — Analytical determination and interpretation of thermal comfort using calculation of the PMV and PPD indices and local thermal comfort criteria",
+  "best": {
+   "doi": "10.3403/30046382",
+   "title": "Ergonomics of the thermal environment. Analytical determination and interpretation of thermal comfort using calculation of the PMV and PPD indices and local thermal comfort criteria",
+   "year": "",
+   "container": "",
+   "sim": 0.966
+  }
+ },
+ {
+  "ref": "Lawrie, L. K., & Crawley, D. B. (2022). Development of global typical meteorological years (TMYx). Climate.OneBuilding.Org. https://climate.onebuilding.org",
+  "title": "Development of global typical meteorological years (TMYx)",
+  "best": {
+   "doi": "10.1016/j.enbuild.2021.111251",
+   "title": "Assessment of solar radiation data quality in typical meteorological years and its influence on the building performance simulation",
+   "year": "2021",
+   "container": "Energy and Buildings",
+   "sim": 0.466
+  }
+ },
+ {
+  "ref": "Lomanowski, B. A., & Wright, J. L. (2009). Modeling fenestration with shading devices in building energy simulation: A practical approach. In Proceedings of Building Simulation 2009 (pp. 976–983). IBPSA. https://publications.ibpsa.org/proceedings/bs/2009/papers/bs2009_0976_983.pdf",
+  "title": "Modeling fenestration with shading devices in building energy simulation: A practical approach",
+  "best": {
+   "doi": "10.26868/25222708.2015.2131",
+   "title": "Uncertainty Analysis in Building Energy Simulation. A Practical Approach",
+   "year": "2015",
+   "container": "Building Simulation Conference Proceedings",
+   "sim": 0.662
+  }
+ },
+ {
+  "ref": "Loutzenhiser, P. G. (2006). Empirical validations of the daylighting/window shading/solar gains models in building energy simulation programs [Doctoral dissertation, Iowa State University]. https://dr.lib.iastate.edu/handle/20.500.12876/66219",
+  "title": "Empirical validations of the daylighting/window shading/solar gains models in building energy simulation programs [Doctoral dissertation, Iowa State University]",
+  "best": {
+   "doi": "10.31274/rtd-180813-14233",
+   "title": "Empirical validations of the daylighting/window shading/solar gains models in building energy simulation programs",
+   "year": "",
+   "container": "",
+   "sim": 0.835
+  }
+ },
+ {
+  "ref": "Meeus, J. (1991). Astronomical algorithms. Willmann-Bell.",
+  "title": "Astronomical algorithms",
+  "best": {
+   "doi": "10.1007/bf00051051",
+   "title": "Fundamentals of Celestial Mechanics",
+   "year": "1991",
+   "container": "Celestial Mechanics and Dynamical Astronomy",
+   "sim": 0.296
+  }
+ },
+ {
+  "ref": "Özkan, B., & Bozkurt, E. (2026). Energy performance of exterior textile shading under seasonal solar and temperature–radiation threshold control. Buildings, 16(23), 4877. https://www.mdpi.com/2075-5309/16/23/4877",
+  "title": "Energy performance of exterior textile shading under seasonal solar and temperature–radiation threshold control",
+  "best": {
+   "doi": "10.3390/buildings16234877",
+   "title": "Energy Performance of Exterior Textile Shading Under Seasonal Solar and Temperature–Radiation Threshold Control",
+   "year": "2026",
+   "container": "Buildings",
+   "sim": 1.0
+  }
+ },
+ {
+  "ref": "Ramchurn, S. D., Vytelingum, P., Rogers, A., & Jennings, N. R. (2011). Agent-based control for decentralised demand side management in the smart grid. In Proceedings of the 10th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2011), Taipei (pp. 5–12).",
+  "title": "Agent-based control for decentralised demand side management in the smart grid",
+  "best": {
+   "doi": "10.65109/pihb7069",
+   "title": "Agent-based control for decentralised demand side management in the smart grid",
+   "year": "2011",
+   "container": "International Joint Conference on Autonomous Agents and Multiagent Systems",
+   "sim": 1.0
+  }
+ },
+ {
+  "ref": "Rocchi, D., Argentini, T., Allsop, A., Amerio, L., Bernini, L., & Racco, S. (2016). Multi-scale methodology to assess wind loads on building louvers. In 8th International Colloquium on Bluff Body Aerodynamics and Applications (BBAA VIII), Boston, MA. https://re.public.polimi.it/retrieve/handle/11311/1002040/149078/BBAAVIII_ID224.pdf",
+  "title": "Multi-scale methodology to assess wind loads on building louvers",
+  "best": {
+   "doi": "10.5359/jawe.49.392",
+   "title": "Report on 9th International Colloquium on Bluff Body Aerodynamics and Applications (BBAA IX)",
+   "year": "2024",
+   "container": "Wind Engineers, JAWE",
+   "sim": 0.241
+  }
+ },
+ {
+  "ref": "Simmler, H., Fischer, U., & Winkelmann, F. (1996). Solar-thermal window blind model for DOE-2. Lawrence Berkeley National Laboratory.",
+  "title": "Solar-thermal window blind model for DOE-2",
+  "best": {
+   "doi": "10.15368/fperpt.2015.3",
+   "title": "Solar Energy Research Center- Lawrence Berkeley National Laboratory!",
+   "year": "",
+   "container": "",
+   "sim": 0.34
+  }
+ },
+ {
+  "ref": "Somfy. (2017). J4 WT / J4 WT PROTECT range technical data sheet (DOC 120779/002). Somfy Activités SA.",
+  "title": "J4 WT / J4 WT PROTECT range technical data sheet (DOC 120779/002)",
+  "best": {
+   "doi": "10.2210/pdb9b7i/pdb",
+   "title": "Crystal structure of the H3 hemagglutinin COBRA J4",
+   "year": "2025",
+   "container": "Worldwide Protein Data Bank",
+   "sim": 0.215
+  }
+ },
+ {
+  "ref": "Threlkeld, J. L., & Jordan, R. C. (1958). Direct solar radiation available on clear days. ASHRAE Transactions, 64, 45–68.",
+  "title": "Direct solar radiation available on clear days",
+  "best": {
+   "doi": "10.1016/0038-092x(58)90022-7",
+   "title": "Direct solar radiation available on clear days",
+   "year": "1958",
+   "container": "Solar Energy",
+   "sim": 1.0
+  }
+ },
+ {
+  "ref": "U.S. Department of Energy [U.S. DOE]. (2023a). EnergyPlus version 23.2.0 [Computer software]. https://energyplus.net",
+  "title": "EnergyPlus version 23.2.0 [Computer software]",
+  "best": {
+   "doi": "10.2172/1619175",
+   "title": "Accuracy of HVAC Load Predictions: Validation of EnergyPlus and DOE-2 using FLEXLAB Measurements",
+   "year": "2020",
+   "container": "",
+   "sim": 0.303
+  }
+ },
+ {
+  "ref": "U.S. Department of Energy [U.S. DOE]. (2023b). EnergyPlus version 23.2 engineering reference. https://bigladdersoftware.com/epx/docs/23-2/engineering-reference/",
+  "title": "EnergyPlus version 23.2 engineering reference",
+  "best": {
+   "doi": "10.1108/eb048674",
+   "title": "Current Survey of Engineering Reference Sources",
+   "year": "1980",
+   "container": "Reference Services Review",
+   "sim": 0.634
+  }
+ },
+ {
+  "ref": "U.S. Department of Energy [U.S. DOE]. (2023c). EnergyPlus version 23.2 input output reference. https://bigladdersoftware.com/epx/docs/23-2/input-output-reference/",
+  "title": "EnergyPlus version 23.2 input output reference",
+  "best": {
+   "doi": "10.1017/cbo9780511626982.017",
+   "title": "Reference Input–Output Tables for the United States (1919–2006)",
+   "year": "2009",
+   "container": "Input-Output Analysis",
+   "sim": 0.478
+  }
+ },
+ {
+  "ref": "U.S. Department of Energy, Federal Energy Management Program [U.S. DOE FEMP]. (2015). M&V guidelines: Measurement and verification for performance-based contracts (Version 4.0). U.S. Department of Energy. https://www.energy.gov/sites/prod/files/2016/01/f28/mv_guide_4_0.pdf",
+  "title": "M&V guidelines: Measurement and verification for performance-based contracts (Version 4.0)",
+  "best": {
+   "doi": "10.2172/1999779",
+   "title": "Supplement to M&amp;V Guidelines: Measurement and Verification for Performance-Based Contracts Version 4.0",
+   "year": "2023",
+   "container": "",
+   "sim": 0.909
+  }
+ },
+ {
+  "ref": "Yi, D.-H., & Kim, D.-W. (2024). The urban-scaled EnergyPlus simulation using Korean GIS to aid development of energy normalization for shading effect. In Building Simulation Applications BSA 2024: 6th IBPSA-Italy Conference (bu,press) (pp. 281–287).",
+  "title": "The urban-scaled EnergyPlus simulation using Korean GIS to aid development of energy normalization for shading effect",
+  "best": {
+   "doi": "10.26868/25222708.2015.2340",
+   "title": "Simulation of Energy Use in UK Supermarkets using EnergyPlus",
+   "year": "2015",
+   "container": "Building Simulation Conference Proceedings",
+   "sim": 0.379
+  }
+ }
+]
