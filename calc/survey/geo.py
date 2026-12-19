@@ -100,14 +100,17 @@ else:
     B = load_osm(); C = np.array([vcentroid(b['ring']) for b in B]); CM = np.c_[(C[:, 0] - lon0) * kx, (C[:, 1] - lat0) * ky]
     dd, _ = cKDTree(P).query(CM, k=1)
     need = [i for i in np.where(dd <= 400)[0]]
+    import csv, gzip   # 앞선 작업에서 이미 높이를 정한 주변 윤곽(파생 결과: OSM id → 대장 높이)은 다시 묻지 않음(대상 후보 60 m 안은 매번 다시)
+    nbp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'survey_nbh.csv.gz')
+    KNOWN = {r['osm_id'] for r in csv.DictReader(gzip.open(nbp, 'rt', encoding='utf-8-sig'))} if os.path.exists(nbp) else set()
     noh = lambda i: not (B[i].get('height') or B[i].get('levels'))
-    need.sort(key=lambda i: (0 if dd[i] <= 60 else (1 if noh(i) else 2), dd[i]))   # 대상 후보(60 m 안) → OSM 높이 없음 → 가까운 순
+    need.sort(key=lambda i: (0 if dd[i] <= 60 else ((1 if noh(i) else 2) if dd[i] <= 360 else 3), dd[i]))   # 대상 후보(60 m 안) → 360 m 안 OSM 높이 없음 → 360 m 안 나머지 → 400 m 안
     npth = os.path.join(GD, 'geo_nb.json.gz'); N = jload(npth, {}) or {}
-    todo = [i for i in need if B[i]['id'] not in N][:max(0, NB_MAX - len(N))]
-    print('osm', len(B), 'within 400 m', len(need), 'no osm height', sum(1 for i in need if noh(i)), 'todo', len(todo), flush=True)
+    todo = [i for i in need if B[i]['id'] not in N and (dd[i] <= 60 or B[i]['id'] not in KNOWN)][:max(0, NB_MAX - len(N))]
+    print('osm', len(B), 'within 400 m', len(need), 'no osm height', sum(1 for i in need if noh(i)), 'known', len(KNOWN), 'todo', len(todo), flush=True)
     run_pool(rev, [(B[i]['id'], C[i][0], C[i][1]) for i in todo], N, 'nb', every=10000); jsave(npth, N)
-    status.update(n_osm=len(B), n_need=len(need), n_need_no_osm_h=sum(1 for i in need if noh(i)), done=sum(1 for i in need if B[i]['id'] in N),
-                  done_no_osm_h=sum(1 for i in need if noh(i) and B[i]['id'] in N), complete=all(B[i]['id'] in N for i in need))
+    status.update(n_known_before=len(KNOWN), n_osm=len(B), n_need=len(need), n_need_no_osm_h=sum(1 for i in need if noh(i)), done=sum(1 for i in need if B[i]['id'] in N or B[i]['id'] in KNOWN),
+                  done_no_osm_h=sum(1 for i in need if noh(i) and (B[i]['id'] in N or B[i]['id'] in KNOWN)), complete=all(B[i]['id'] in N or B[i]['id'] in KNOWN for i in need))
 if STOP.is_set() or time.time() > DEADLINE: status['limit'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())
 status['kakao_calls'] = STATS['kakao']; status['errors'] = STATS['errors']; status['minutes'] = round((time.time() - T0) / 60, 1)
 sp = os.path.join(GD, 'geo_status.json'); S = jload(sp, {}) or {}; S[MODE] = status; json.dump(S, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

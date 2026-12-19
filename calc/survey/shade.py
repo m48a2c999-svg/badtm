@@ -7,7 +7,7 @@
  - 높이: r4 h_rule(대장 높이 > OSM 높이 > 대장 층수×3.6 > OSM 층수×3.6, 층당 2.4~7.0 m). 주변 윤곽은 지번의 연면적 최대 주건축물('nb' 규칙).
  - 평균 차폐각: 대상 윤곽 중심(중간 높이)에서 350 m 안 윤곽 중심의 16방위 최대 앙각 평균(0 미만은 0).
 usage: python3 shade.py   → out/survey_targets.csv.gz, out/survey_pop.csv.gz, out/survey_707.csv, out/shade_summary.json"""
-import os, sys, json, math, csv, gzip, glob, time
+import os, sys, json, math, csv, gzip, glob, time, collections
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
@@ -146,6 +146,8 @@ for k in tgt_lots:
 print('matched footprints', len(M), f'{time.time()-T0:.0f}s', flush=True)
 
 # ---------- 높이 ----------
+NBP = os.path.join(OUT, 'survey_nbh.csv.gz')   # 앞선 작업의 파생 결과(OSM id → 대장 기준 높이). 카카오 응답은 들어 있지 않음
+NBH0 = {r['osm_id']: (num(r['height_m']), r['height_src']) for r in csv.DictReader(gzip.open(NBP, 'rt', encoding='utf-8-sig'))} if os.path.exists(NBP) else {}
 H = {}; HS = {}
 for b in B:
     i = b['id']
@@ -155,6 +157,9 @@ for b in B:
         if lk in TSET:   # 대상 지번의 짝 없는 부분 윤곽
             h, s = h_rule(its[0] if len(its) == 1 else None, b, 'single' if len(its) == 1 else 'multi')
         else: h, s = h_rule(best_item(lots[lk]), b, 'nb')
+    elif i not in FL and i in NBH0:   # 이번에 묻지 않은 윤곽: 앞선 작업에서 정한 높이
+        h, s = NBH0[i]
+        if not h: h, s = h_rule(None, b, 'nb')
     else: h, s = h_rule(None, b, 'nb')
     H[i] = h; HS[i] = s
 AH = np.array([H[i] if H[i] else np.nan for i in ids])
@@ -198,9 +203,14 @@ PR = [dict(lot=it['lot'], gu=it['gu'], dong=it['dong_name'], bldNm=it.get('bldNm
            footprint=int(id(it) in matched_items)) for it in POP]
 wcsv(os.path.join(OUT, 'survey_pop.csv.gz'), PR)
 
+NBH = dict(NBH0)
+for i in FL: NBH[i] = (H.get(i), HS.get(i, ''))
+NR = [dict(osm_id=k, height_m=round(v[0], 1) if v[0] else '', height_src=v[1]) for k, v in sorted(NBH.items())]
+wcsv(NBP, NR)
 # ---------- 학위논문 707동 대조 ----------
 S = dict(n_pop_items=len(POP), n_pop_lots=len(tgt_lots), n_geocoded=sum(1 for k in tgt_lots if G.get(k)), n_targets=len(rows), n_osm=len(B),
-         fp_lot_sources={s: sum(1 for v in FL.values() if v[1] == s) for s in ('nb', 'r4cache')})
+         fp_lot_sources={s: sum(1 for v in FL.values() if v[1] == s) for s in ('nb', 'r4cache')}, nbh_prev=len(NBH0), nbh_now=len(NBH),
+         height_src_all=dict(collections.Counter(HS.values())))
 if REF and os.path.exists(REF):
     T7 = list(csv.DictReader(open(REF, encoding='utf-8-sig')))
     tg = {r['osm_id']: r for r in rows}; out7 = []

@@ -103,7 +103,7 @@ jobs:
         run: |
           git config user.name claude; git config user.email noreply@anthropic.com
           cd calc/survey
-          for f in out/survey_targets.csv.gz out/survey_pop.csv.gz out/survey_707.csv out/shade_summary.json out/geo_status.json; do [ -f $f ] && git add $f; done
+          for f in out/survey_nbh.csv.gz out/survey_targets.csv.gz out/survey_pop.csv.gz out/survey_707.csv out/shade_summary.json out/geo_status.json; do [ -f $f ] && git add $f; done
           git commit -qm "survey geoshade: $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
           for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
   refs:
