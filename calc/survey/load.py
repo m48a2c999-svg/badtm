@@ -24,9 +24,10 @@ def is_office_any(it): return '업무' in (it.get('mainPurps') or '') or '업무
 def flr(it): return num(it.get('grndFlr')) or 0
 
 def load_osm():
-    """→ list of dict(id, type, levels, height, name, ring) (구 경계에 걸친 윤곽은 id로 하나만)"""
+    """→ list of dict(id, type, levels, height, name, ring). Geofabrik 추출본(out/osmpbf)이 있으면 그것만, 없으면 Overpass 격자(out/osm)를 id로 하나씩."""
     seen = {}
-    for p in sorted(glob.glob(os.path.join(OUT, 'osm', '*.json.gz'))):
+    pbf = os.path.join(OUT, 'osmpbf', 'seoul_buildings.json.gz')
+    for p in ([pbf] if os.path.exists(pbf) else sorted(glob.glob(os.path.join(OUT, 'osm', '*.json.gz')))):
         J = jload(p)
         for r in J['bld']:
             if r[0] in seen: continue

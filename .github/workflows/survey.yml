@@ -50,6 +50,62 @@ jobs:
             for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
             python3 -c "import json,sys; sys.exit(0 if json.load(open('out/osm_status.json'))['left']==0 else 1)" && break || true
           done
+  osmpbf:
+    if: ${{ contains(github.event.head_commit.message, '[osmpbf]') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: geofabrik extract
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install -q osmium
+          cd calc/survey
+          curl -sSL -o kr.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
+          ls -l kr.pbf
+          export PBF_TS="$(osmium fileinfo -g header.option.osmosis_replication_timestamp kr.pbf || true)"; echo "PBF_TS=$PBF_TS"
+          osmium extract -b 126.73,37.41,127.27,37.72 --strategy=smart kr.pbf -o seoul.pbf --overwrite
+          osmium tags-filter seoul.pbf nwr/building -o bld.pbf --overwrite
+          python3 osmpbf.py bld.pbf
+          rm -f kr.pbf seoul.pbf bld.pbf
+      - name: commit
+        run: |
+          git config user.name claude; git config user.email noreply@anthropic.com
+          git add calc/survey/out/osmpbf || true
+          git commit -qm "survey osmpbf: $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
+          for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
+  geoshade:
+    if: ${{ contains(github.event.head_commit.message, '[geoshade]') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: kakao 위치 결합(임시 폴더, 저장하지 않음) + 평균 차폐각
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          GEO_DIR: /tmp/geo
+          NB_MAX: '95000'
+          GEO_THREADS: '4'
+        run: |
+          pip install -q numpy scipy
+          cd calc/survey
+          python3 geo.py targets
+          python3 geo.py nb
+          python3 shade.py ../../data/db/csv/targets707.csv
+          cp /tmp/geo/geo_status.json out/geo_status.json
+          rm -rf /tmp/geo
+      - name: commit (파생 결과만)
+        if: always()
+        run: |
+          git config user.name claude; git config user.email noreply@anthropic.com
+          cd calc/survey
+          for f in out/survey_targets.csv.gz out/survey_pop.csv.gz out/survey_707.csv out/shade_summary.json out/geo_status.json; do [ -f $f ] && git add $f; done
+          git commit -qm "survey geoshade: $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
+          for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
   refs:
     if: ${{ contains(github.event.head_commit.message, '[refs]') }}
     runs-on: ubuntu-22.04
