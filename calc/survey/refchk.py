@@ -36,3 +36,25 @@ for r in R:
 os.makedirs(os.path.join(D, 'out'), exist_ok=True)
 json.dump(out, open(os.path.join(D, 'out', 'refchk.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('refs', len(out), 'ok', sum(1 for o in out if o['status'] == 'ok'), 'not_found', sum(1 for o in out if o['status'] == 'not_found'))
+
+# DOI가 없는 학술 문헌: Crossref 서지 검색으로 DOI가 있는지 확인(제목 유사도 표시)
+import re, difflib
+def tnorm(s): return re.sub(r'[^0-9a-z]', '', (s or '').lower())
+S = []
+for o in out:
+    if o['status'] != 'no_doi': continue
+    ref = o['ref']
+    m = re.match(r'^(.*?)\((\d{4})[a-z]?\)\.\s*(.+?)\.\s', ref)
+    if not m: continue
+    title = m.group(3)
+    if re.search('[가-힣]', title): q = ref[:250]
+    else: q = ref[:300]
+    j = get('https://api.crossref.org/works?' + urllib.parse.urlencode({'query.bibliographic': q, 'rows': 3}), UA)
+    items = ((j.get('message') or {}).get('items') or []) if isinstance(j, dict) else []
+    best = None
+    for it in items:
+        t = first(it.get('title')); r_ = difflib.SequenceMatcher(None, tnorm(t), tnorm(title)).ratio() if tnorm(title) else 0
+        if not best or r_ > best['sim']: best = dict(doi=it.get('DOI'), title=t, year=yr(it), container=first(it.get('container-title')), sim=round(r_, 3))
+    S.append(dict(ref=ref, title=title, best=best)); time.sleep(0.3)
+json.dump(S, open(os.path.join(D, 'out', 'refsearch.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('searched', len(S), 'sim>=0.9', sum(1 for s in S if s['best'] and s['best']['sim'] >= 0.9))
