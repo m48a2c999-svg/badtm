@@ -50,3 +50,20 @@ jobs:
             for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
             python3 -c "import json,sys; sys.exit(0 if json.load(open('out/osm_status.json'))['left']==0 else 1)" && break || true
           done
+  refs:
+    if: ${{ contains(github.event.head_commit.message, '[refs]') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: crossref
+        run: cd calc/survey && python3 refchk.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name claude; git config user.email noreply@anthropic.com
+          git add calc/survey/out/refchk.json || true
+          git commit -qm "survey refchk: $(date -u +%Y-%m-%dT%H:%MZ)" || echo nothing
+          for i in 1 2 3 4 5; do git pull -q --rebase origin survey && git push -q origin HEAD:survey && break; sleep 7; done
