@@ -106,6 +106,12 @@ if R4C and os.path.exists(R4C):
             if d <= 1.0: FL[b['id']] = (keys[j], 'r4cache'); n4 += 1
         print('r4 cache reused', n4, flush=True)
 G = jload(os.path.join(GD, 'geo_tgt.json.gz'), {}) or {}
+# 앞선 작업에서 짝지어진 대상(파생 결과: 지번 ↔ OSM id)은 같은 지번 결합으로 이어 씀
+TP0 = os.path.join(OUT, 'survey_targets.csv.gz'); nprev = 0; PREV_LOT = {}
+if os.path.exists(TP0):
+    for r in csv.DictReader(gzip.open(TP0, 'rt', encoding='utf-8-sig')):
+        if r['osm_id'] not in FL and r['osm_id'] in byid: FL[r['osm_id']] = (r['lot'], 'prev'); nprev += 1; PREV_LOT.setdefault(r['lot'], []).append(r)
+    print('previous target matches reused', nprev, flush=True)
 
 # ---------- 모집단(대장) ----------
 POP = []
@@ -127,6 +133,12 @@ def inside(pt, p):
 M = {}; LOTMETHOD = {}
 for k in tgt_lots:
     its = mains(lots[k]); outs = {}
+    if k in PREV_LOT:   # 앞선 작업에서 짝지어진 지번: 같은 윤곽–표제부(관리번호) 짝을 그대로
+        bym = {str(it.get('mgm') or it.get('mgmBldrgstPk') or ''): it for it in lots[k]}
+        for r in PREV_LOT[k]:
+            it = bym.get(r['mgm'])
+            if it: M[r['osm_id']] = (k, it, r['match'], num(r['match_cost']), r['join'])
+        LOTMETHOD[k] = ['prev']; continue
     for bid in by_lot.get(k, []):
         if (byid[bid].get('type') or '') not in NONBLD: outs[bid] = 'centroid'
     g = G.get(k)
@@ -204,12 +216,13 @@ PR = [dict(lot=it['lot'], gu=it['gu'], dong=it['dong_name'], bldNm=it.get('bldNm
 wcsv(os.path.join(OUT, 'survey_pop.csv.gz'), PR)
 
 NBH = dict(NBH0)
-for i in FL: NBH[i] = (H.get(i), HS.get(i, ''))
+for i in FL:
+    if FL[i][1] != 'prev' or i not in NBH: NBH[i] = (H.get(i), HS.get(i, ''))
 NR = [dict(osm_id=k, height_m=round(v[0], 1) if v[0] else '', height_src=v[1]) for k, v in sorted(NBH.items())]
 wcsv(NBP, NR)
 # ---------- 학위논문 707동 대조 ----------
 S = dict(n_pop_items=len(POP), n_pop_lots=len(tgt_lots), n_geocoded=sum(1 for k in tgt_lots if G.get(k)), n_targets=len(rows), n_osm=len(B),
-         fp_lot_sources={s: sum(1 for v in FL.values() if v[1] == s) for s in ('nb', 'r4cache')}, nbh_prev=len(NBH0), nbh_now=len(NBH),
+         fp_lot_sources={s: sum(1 for v in FL.values() if v[1] == s) for s in ('nb', 'r4cache', 'prev')}, nbh_prev=len(NBH0), nbh_now=len(NBH),
          height_src_all=dict(collections.Counter(HS.values())))
 if REF and os.path.exists(REF):
     T7 = list(csv.DictReader(open(REF, encoding='utf-8-sig')))
