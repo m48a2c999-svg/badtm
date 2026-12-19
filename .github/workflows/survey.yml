@@ -94,6 +94,7 @@ jobs:
           pip install -q numpy scipy requests
           cd calc/survey
           GEO_MINUTES=40 python3 geo.py targets || true
+          python3 -c "import time,datetime as d; t=d.datetime(2026,12,19,15,0,40,tzinfo=d.timezone.utc); w=(t-d.datetime.now(d.timezone.utc)).total_seconds(); print('wait', int(max(0,w)), 's for kakao daily quota reset (00:00 KST)', flush=True); time.sleep(max(0,w))"
           GEO_MINUTES=120 python3 geo.py nb || true
           python3 shade.py ../../data/db/csv/targets707.csv
           cp /tmp/geo/geo_status.json out/geo_status.json
