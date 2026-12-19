@@ -189,7 +189,7 @@ print('targets with footprint', len(rows), f'{time.time()-T0:.0f}s', flush=True)
 def wcsv(path, R, gz=True):
     if not R: return
     f = gzip.open(path, 'wt', encoding='utf-8-sig', newline='') if gz else open(path, 'w', encoding='utf-8-sig', newline='')
-    w = csv.DictWriter(f, fieldnames=list(R[0].keys())); w.writeheader(); w.writerows(R); f.close()
+    ks = list(dict.fromkeys(k for r in R for k in r)); w = csv.DictWriter(f, fieldnames=ks); w.writeheader(); w.writerows(R); f.close()
 wcsv(os.path.join(OUT, 'survey_targets.csv.gz'), rows)
 matched_items = {id(M[b][1]) for b in M}
 PR = [dict(lot=it['lot'], gu=it['gu'], dong=it['dong_name'], bldNm=it.get('bldNm', ''), dongNm=it.get('dongNm', ''), mainPurps=it.get('mainPurps', ''), etcPurps=(it.get('etcPurps') or '')[:60],

@@ -3,7 +3,7 @@
 (카카오 로컬 API 운영 정책: 응답 결과의 별도 저장 금지). 저장소에는 shade.py의 파생 결과만 올린다.
  targets: 업무 용도(주용도 또는 기타 용도) 지상 6층 이상 주건축물이 있는 지번 → 지번 주소 검색으로 좌표
  nb: 대상 지번 좌표 400 m 안 OSM 윤곽의 중심(꼭짓점 평균) → 좌표→주소(지번). r4 collect.py의 윤곽 중심 결합과 같은 방법.
-     일 쿼터(좌표→주소 10만 건) 안에서 NB_MAX건까지: OSM 높이·층수가 모두 없는 윤곽 → 대상에 가까운 윤곽 순.
+     일 쿼터(좌표→주소 10만 건) 안에서 NB_MAX건까지: 지번 좌표 60 m 안 윤곽(대상 후보) → OSM 높이·층수가 모두 없는 윤곽 → 가까운 순.
 usage: python3 geo.py targets|nb"""
 import os, sys, json, time, urllib.parse, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -85,7 +85,7 @@ else:
     dd, _ = cKDTree(P).query(CM, k=1)
     need = [i for i in np.where(dd <= 400)[0]]
     noh = lambda i: not (B[i].get('height') or B[i].get('levels'))
-    need.sort(key=lambda i: (0 if noh(i) else 1, dd[i]))
+    need.sort(key=lambda i: (0 if dd[i] <= 60 else (1 if noh(i) else 2), dd[i]))   # 대상 후보(60 m 안) → OSM 높이 없음 → 가까운 순
     npth = os.path.join(GD, 'geo_nb.json.gz'); N = jload(npth, {}) or {}
     todo = [i for i in need if B[i]['id'] not in N][:max(0, NB_MAX - len(N))]
     print('osm', len(B), 'within 400 m', len(need), 'no osm height', sum(1 for i in need if noh(i)), 'todo', len(todo), flush=True)
