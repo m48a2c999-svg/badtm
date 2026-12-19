@@ -1,0 +1,34 @@
+{
+ "n_pop_items": 10251,
+ "n_pop_lots": 9847,
+ "n_geocoded": 9838,
+ "n_targets": 7073,
+ "n_osm": 274757,
+ "fp_lot_sources": {
+  "nb": 57076,
+  "r4cache": 0
+ },
+ "nbh_prev": 0,
+ "nbh_now": 57076,
+ "height_src_all": {
+  "없음": 156192,
+  "OSM 층수×3.6": 27145,
+  "OSM 높이": 38004,
+  "대장 높이": 36358,
+  "OSM 높이(부분 윤곽)": 163,
+  "대장 층수×3.6": 16436,
+  "대장 높이(부분 윤곽)": 316,
+  "OSM 층수×3.6(부분 윤곽)": 111,
+  "대장 층수×3.6(부분 윤곽)": 32
+ },
+ "v707": {
+  "n": 707,
+  "in_osm": 707,
+  "survey_target": 670,
+  "spearman": 0.9862,
+  "diff_median": 0.02,
+  "diff_abs_p50": 0.26,
+  "diff_abs_p90": 1.844,
+  "same_tertile": 0.9349
+ }
+}

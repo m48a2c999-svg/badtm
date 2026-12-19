@@ -1,0 +1,26 @@
+{
+ "targets": {
+  "mode": "targets",
+  "n_target_lots": 9847,
+  "geocoded": 9838,
+  "failed": 9,
+  "complete": true,
+  "kakao_calls": 9856,
+  "errors": 0,
+  "minutes": 2.0
+ },
+ "nb": {
+  "mode": "nb",
+  "n_known_before": 0,
+  "n_osm": 274757,
+  "n_need": 143248,
+  "n_need_no_osm_h": 108280,
+  "done": 57076,
+  "done_no_osm_h": 46705,
+  "complete": false,
+  "limit": "2026-12-19T10:56Z",
+  "kakao_calls": 105283,
+  "errors": 16069,
+  "minutes": 120.1
+ }
+}
