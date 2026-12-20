@@ -18,3 +18,13 @@
 대안 기호: F0 블라인드 고정, LH_F0 수평 루버 고정, VF_F0 수직 루버 고정, S3 블라인드 컷오프 각도 제어, LH_C 수평 루버 컷오프 각도 제어,
 VF_C 수직 루버 컷오프 각도 제어, BT_T300 블라인드 일사량 기준 제어, LT_T300 수평 루버 일사량 기준 제어, PK 피크 시간대 차양 폐쇄.
 주소·좌표 원자료와 외부 API 응답은 들어 있지 않다(건물 번호·OSM id·계산값만).
+
+## 2026-12-20 추가 — 기본 DB 통합(1·2단계)과 상세 분리(3·4단계)
+
+| 파일 | 내용 |
+|---|---|
+| `../../db707_build.py`, `../../db707_verify.py` | 기본 DB(`data/db/research.sqlite`)에 bld707·res707·drive707·drive707_summary·cmp141·gagu4_peak 추가, 원고 표 5-2·5-3·5-9·5-10 204칸 재현 검증 |
+| `thesis_tables_5.json`, `verify_db707.json` | 원고 표 5장 원값과 검증 결과(불일치 0칸) |
+| `../../detail707_build.py` | 상세 DB(`data/db/research_detail.sqlite.gz`: zone707·band707·monthly707·profile24_707)와 지역별 8,760시간 합산(`data/db/csv/hourly_area_8760.csv.gz`) 생성. 입력: res7-0..19(역삼), r4res-0..19·r4res-local(네 지역) 브랜치의 결과 파일 |
+| `verify_detail707.json` | 건물별 시간 전력 최댓값 = 압축 결과 피크(8,480건), 가구 합산 피크 = gagu4_peak(1,540건), 역삼 합산 피크 = block_257_hourly, 월별 전기 합 = 연간 전기 |
+| `../../detail707_verify.py`, `thesis_tables_6.json`, `verify_detail707_ch6.json` | 상세 DB만으로 원고 표 6-4·6-5 90칸 재현(차이 0.01 초과 0칸) |

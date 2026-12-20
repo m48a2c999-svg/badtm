@@ -3,7 +3,7 @@
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-let DB = null;
+let DB = null, DDB = null, SQLJS = null;
 const META = {};
 const q = (sql, p = []) => { const st = DB.prepare(sql); st.bind(p); const o = []; while (st.step()) o.push(st.getAsObject()); st.free(); return o; };
 const q1 = (sql, p = []) => q(sql, p)[0] || {};
@@ -654,6 +654,8 @@ const PRESETS = {
   '많이 가려진 건물 상위 10동': "SELECT name, block, floors, obstruction_deg, obstruction_class\nFROM buildings ORDER BY obstruction_deg DESC LIMIT 10",
   '가려진 정도 × 블라인드 고정': "SELECT obstruction_class, COUNT(*) n, ROUND(AVG(dEUI_pct), 3) EUI_평균, ROUND(AVG(dpeak_pct), 3) 피크전력_평균\nFROM v_results WHERE tag = 'F0' GROUP BY obstruction_class",
   '대블록별 블록 피크전력': "SELECT block, scenario, peak_kW, dpeak_pct, CF, peak_time\nFROM block_257_by_block WHERE scenario IN ('S1', 'F0', 'BT_T300', 'PK') ORDER BY block, scenario",
+  '[상세] 역삼 외주부 존 냉방·조명(표 6-4)': "SELECT alt, ROUND(SUM(cool_kWh)/1866482.45, 2) 존_냉방, ROUND(SUM(light_kWh)/1866482.45, 2) 외주부_조명\nFROM zone707 WHERE calc = '역삼 257동' GROUP BY alt",
+  '[상세] 지역별 7월 평균 일 전력 곡선(개선 전)': "SELECT calc, ROUND(SUM(h09)) h09, ROUND(SUM(h12)) h12, ROUND(SUM(h15)) h15, ROUND(SUM(h18)) h18\nFROM profile24_707 WHERE alt = 'S1' AND curve = 'jul_el_kW' GROUP BY calc",
   '실측 기준 충족 건물': "SELECT name, split, cv_rmse_cal, nmbe_cal FROM buildings\nWHERE cv_rmse_cal <= 15 AND ABS(nmbe_cal) <= 5",
 };
 function pageDb() {
@@ -665,6 +667,15 @@ function pageDb() {
   <div class="kicker">연구 데이터베이스</div><h1>SQLite 하나에 모든 수치를 담았다</h1>
   <p>이 사이트의 모든 표와 그림은 <code>data/db/research.sqlite</code>를 브라우저에서 열어(sql.js) 질의한 결과이다. 데이터베이스는 계산 결과 내보내기와 원자료에서 <code>tools/build_db.py</code>로 다시 만들 수 있다.</p>
   <p><a class="btn sun" href="data/db/research.sqlite" download>research.sqlite 내려받기</a> &nbsp; ${csv.map(t => `<a class="tag" href="data/db/csv/${t.name}.csv" download>${t.name}.csv</a>`).join('')}</p>
+  <h2>상세 자료(별도 파일)</h2>
+  <p>기본 데이터베이스가 무거워지지 않도록 제6장 상세(존·월·24시간)와 지역별 8,760시간 합산은 따로 둔다. 707동(역삼 257동 + 네 지역 591동) 모두 본문 10개 조건(개선 전과 9개 대안, 보정 기준·주변 차폐 포함)을 같은 열 구조로 담았고, 건물 번호는 <code>bld707.id</code>와 같다. 두 대상에 함께 속하는 141동은 역삼 계산과 네 지역 계산이 모두 들어 있다(<code>calc</code> 열). 상세 DB만으로 원고 표 6-4·6-5의 90칸이 모두 재현된다(<a href="https://github.com/m48a2c999-svg/badtm/blob/main/tools/derived/u707/verify_detail707_ch6.json" target="_blank" rel="noopener">검증 결과</a>).</p>
+  <p><a class="btn sun" href="data/db/research_detail.sqlite.gz" download>research_detail.sqlite.gz 내려받기</a> <span class="small">(압축 11.9 MB, 풀면 22.9 MB)</span> &nbsp; <a class="btn ghost" href="data/db/csv/hourly_area_8760.csv.gz" download>hourly_area_8760.csv.gz 내려받기</a> <span class="small">(1.1 MB)</span></p>
+  ${table([{ h: '이름', k: 'n', f: v => `<code>${v}</code>` }, { h: '행', k: 'r', num: 1, f: v => num(v) }, { h: '내용', k: 'd' }], [
+    { n: 'zone707', r: 169600, d: '건물 × 조건 × 층대(B1~B5) × 입면(S·E·N·W) 외주부 존의 조명·존 냉방·존 난방(kWh/년, 층 배수 반영 층대 합), 창면 입사 일사(win_inc), 존 UDI(0~1)' },
+    { n: 'band707', r: 4240, d: '건물별 층대의 층 범위와 층 배수' },
+    { n: 'monthly707', r: 28780, d: '건물 × 조건 × 항목의 1~12월 값(kWh): 전기·가스, 네 지역은 냉방 전기·난방 가스도(역삼 원계산은 월별 냉방·난방을 따로 저장하지 않음)' },
+    { n: 'profile24_707', r: 14390, d: '7월 평균 일 전력 곡선(kW, 707동)과 1월 평균 일 난방 가스 곡선(kW, 네 지역 591동), 0~23시' },
+    { n: 'hourly_area_8760.csv.gz', r: 8760, d: '지역(역삼·도심·강남·여의도·마포)별 계산 대상 전체의 시간별 전력 합(kW) × 10개 조건 = 50열. 역삼은 기본 DB <code>block_257_hourly</code>와 피크가 같고, 네 지역은 가구별 합의 피크가 <code>gagu4_peak</code>와 같다' }])}
   <h2>구성</h2>${table([{ h: '이름', k: 'name', f: v => `<code>${v}</code>` }, { h: '종류', k: 'type' }, { h: '행', k: 'n', num: 1, f: v => num(v) }, { h: '내용', k: 'd' }, { h: '열', k: 'cols', f: v => `<span class="small mono">${esc(v)}</span>` }], sch)}
   <h2>연구 시스템(원고 부록 A)</h2>
   <p class="small">경계 → 건물 → 모델 → 실측 비교 → 성능 개선안 → 지표·DB → 공개의 7개 모듈(원고 표 A-1). 지역을 입력하면 M1·M2의 OpenStreetMap 부분과 실시간 시뮬레이션(간이)이 자동으로 실행되고, 건축물대장 결합과 M3~M6은 역삼 257동·상세 3개 동과 네 지역 591동에서 스크립트로 실행하였다(원고 A.2절).</p>
@@ -682,14 +693,23 @@ function pageDb() {
     { a: '여의도', b: '여의도 금융중심 지구단위계획구역', c: '21', d: '215', e: '211(98%)' },
     { a: '도심', b: '세종로, 종로2·3가, 종로4·5가, 명동관광특구 지구단위계획구역 4개 + 도심 핵심부 도시정비형 재개발구역 등 23개(계 27개 구역)', c: '87', d: '1,879', e: '292(16%)' }])}
   <h2>SQL 질의</h2>
-  <div class="ctrl"><label>예시<select id="qpre">${Object.keys(PRESETS).map(k => `<option>${esc(k)}</option>`).join('')}</select></label><button class="btn" id="qrun">실행</button></div>
+  <div class="ctrl"><label>대상<select id="qdb"><option value="main">기본 DB(research.sqlite)</option><option value="detail">상세 DB(research_detail, 처음 실행 시 11.9 MB 불러옴)</option></select></label><label>예시<select id="qpre">${Object.keys(PRESETS).map(k => `<option>${esc(k)}</option>`).join('')}</select></label><button class="btn" id="qrun">실행</button></div>
   <textarea class="sqlin" id="qtxt" spellcheck="false"></textarea><div id="qout"></div>
   ${note('브라우저 안의 사본에서만 실행되며 원본 파일은 바뀌지 않는다. 결과는 최대 500행까지 표시한다. ' + SIMNOTE)}`;
-  const setPre = () => { $('#qtxt').value = PRESETS[$('#qpre').value]; };
+  const setPre = () => { const k = $('#qpre').value; $('#qtxt').value = PRESETS[k]; $('#qdb').value = k.startsWith('[상세]') ? 'detail' : 'main'; };
   $('#qpre').addEventListener('change', () => { setPre(); runQ(); }); $('#qrun').addEventListener('click', runQ); setPre(); runQ();
 }
-function runQ() {
-  try { const res = DB.exec($('#qtxt').value); if (!res.length) { $('#qout').innerHTML = '<p class="small">결과 없음</p>'; return; } const r = res[res.length - 1]; const rows = r.values.slice(0, 500).map(v => Object.fromEntries(r.columns.map((c, i) => [c, v[i]])));
+async function loadDetail() {
+  if (DDB) return DDB;
+  $('#qout').innerHTML = '<p class="small">상세 DB를 불러오는 중…</p>';
+  const r = await fetch('data/db/research_detail.sqlite.gz?v=202612201100');
+  const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  DDB = new SQLJS.Database(new Uint8Array(buf)); return DDB;
+}
+async function runQ() {
+  let db = DB;
+  if ($('#qdb') && $('#qdb').value === 'detail') { try { db = await loadDetail(); } catch (e) { $('#qout').innerHTML = `<div class="warn">상세 DB를 불러오지 못했습니다: ${esc(e.message)}</div>`; return; } }
+  try { const res = db.exec($('#qtxt').value); if (!res.length) { $('#qout').innerHTML = '<p class="small">결과 없음</p>'; return; } const r = res[res.length - 1]; const rows = r.values.slice(0, 500).map(v => Object.fromEntries(r.columns.map((c, i) => [c, v[i]])));
     $('#qout').innerHTML = `<p class="small">${r.values.length}행</p>` + table(r.columns.map(c => ({ h: c, k: c, f: v => typeof v === 'number' ? num(v, Number.isInteger(v) ? 0 : 3) : esc(v) })), rows, { nw: 1, maxh: 420 });
   } catch (e) { $('#qout').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
 }
@@ -718,7 +738,7 @@ function route() {
 }
 (async function boot() {
   try {
-    const SQL = await initSqlJs({ locateFile: f => 'app/vendor/' + f });
+    const SQL = await initSqlJs({ locateFile: f => 'app/vendor/' + f }); SQLJS = SQL;
     const buf = await (await fetch('data/db/research.sqlite?v=202612201000')).arrayBuffer();
     DB = new SQL.Database(new Uint8Array(buf));
     for (const r of q('SELECT key, value FROM meta')) META[r.key] = r.value;
