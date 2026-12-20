@@ -1,0 +1,213 @@
+{
+ "n_base": 591,
+ "n_shift": 1182,
+ "missing": 0,
+ "offset_mismatch": 0,
+ "zero_shift_runs": 341,
+ "zero_shift_identical": 130,
+ "zero_shift_max_rel_EUI": 0.00017095669713595996,
+ "zero_shift_max_rel_bldg_peak": 0.0005342511058475941,
+ "zero_shift_median_rel_bldg_peak": 0.0,
+ "zero_shift_max_abs_hourly_kW": 186.2432861328125,
+ "zero_shift_note": "시차 0인 실행은 개선 전 S1c와 입력 파일이 같다(build.py는 shift=0이면 스케줄을 바꾸지 않음). 다시 실행한 결과가 비트 단위로 같지 않은 경우의 차이는 계산 환경의 부동소수점 차이로 보이나 원인은 따로 확인하지 않음.",
+ "gagu_S1_vs_gagu4_peak_max_abs_kW": 0.0,
+ "offsets_rows": 848,
+ "offsets_257_null": 0,
+ "gagu_dpeak_median_n2plus": {
+  "강남|S1_D1": -1.501,
+  "강남|S1_D2": -2.151,
+  "도심|S1_D1": -1.319,
+  "도심|S1_D2": -2.421,
+  "마포|S1_D1": -2.02,
+  "마포|S1_D2": -2.877,
+  "여의도|S1_D1": -1.567,
+  "여의도|S1_D2": -2.844
+ },
+ "area": [
+  {
+   "area": "역삼",
+   "scen": "S1",
+   "n": 257,
+   "peak_kW": 61192.1,
+   "dpeak_pct": null,
+   "CF": 0.99448,
+   "LF": 0.419518,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "역삼",
+   "scen": "S1_D1",
+   "n": 257,
+   "peak_kW": 59857.7,
+   "dpeak_pct": -2.181,
+   "CF": 0.9695,
+   "LF": 0.4293,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "역삼",
+   "scen": "S1_D2",
+   "n": 257,
+   "peak_kW": 59168.3,
+   "dpeak_pct": -3.307,
+   "CF": 0.9558,
+   "LF": 0.4347,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "도심",
+   "scen": "S1",
+   "n": 99,
+   "peak_kW": 31924.8,
+   "dpeak_pct": null,
+   "CF": 0.9955,
+   "LF": 0.423,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "도심",
+   "scen": "S1_D1",
+   "n": 99,
+   "peak_kW": 31188.2,
+   "dpeak_pct": -2.307,
+   "CF": 0.9669,
+   "LF": 0.4332,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "도심",
+   "scen": "S1_D2",
+   "n": 99,
+   "peak_kW": 30690.5,
+   "dpeak_pct": -3.866,
+   "CF": 0.9504,
+   "LF": 0.4407,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "강남",
+   "scen": "S1",
+   "n": 371,
+   "peak_kW": 111666.1,
+   "dpeak_pct": null,
+   "CF": 0.9978,
+   "LF": 0.4184,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "강남",
+   "scen": "S1_D1",
+   "n": 371,
+   "peak_kW": 109199.6,
+   "dpeak_pct": -2.209,
+   "CF": 0.9736,
+   "LF": 0.4282,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "강남",
+   "scen": "S1_D2",
+   "n": 371,
+   "peak_kW": 108171.5,
+   "dpeak_pct": -3.13,
+   "CF": 0.9626,
+   "LF": 0.4328,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "여의도",
+   "scen": "S1",
+   "n": 88,
+   "peak_kW": 86647.4,
+   "dpeak_pct": null,
+   "CF": 0.999,
+   "LF": 0.4286,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "여의도",
+   "scen": "S1_D1",
+   "n": 88,
+   "peak_kW": 84947.5,
+   "dpeak_pct": -1.962,
+   "CF": 0.9764,
+   "LF": 0.4373,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "여의도",
+   "scen": "S1_D2",
+   "n": 88,
+   "peak_kW": 83428.3,
+   "dpeak_pct": -3.715,
+   "CF": 0.9609,
+   "LF": 0.446,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "마포",
+   "scen": "S1",
+   "n": 33,
+   "peak_kW": 24297.1,
+   "dpeak_pct": null,
+   "CF": 0.9971,
+   "LF": 0.4282,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "마포",
+   "scen": "S1_D1",
+   "n": 33,
+   "peak_kW": 23706.2,
+   "dpeak_pct": -2.432,
+   "CF": 0.9703,
+   "LF": 0.4392,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "마포",
+   "scen": "S1_D2",
+   "n": 33,
+   "peak_kW": 23308.5,
+   "dpeak_pct": -4.069,
+   "CF": 0.9522,
+   "LF": 0.4472,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "네 지역 합",
+   "scen": "S1",
+   "n": 591,
+   "peak_kW": 254535.5,
+   "dpeak_pct": null,
+   "CF": 0.9978,
+   "LF": 0.4234,
+   "peak_time": "07-31 16시"
+  },
+  {
+   "area": "네 지역 합",
+   "scen": "S1_D1",
+   "n": 591,
+   "peak_kW": 248943.1,
+   "dpeak_pct": -2.197,
+   "CF": 0.973,
+   "LF": 0.4331,
+   "peak_time": "07-31 15시"
+  },
+  {
+   "area": "네 지역 합",
+   "scen": "S1_D2",
+   "n": 591,
+   "peak_kW": 245598.7,
+   "dpeak_pct": -3.511,
+   "CF": 0.9595,
+   "LF": 0.4396,
+   "peak_time": "07-31 15시"
+  }
+ ],
+ "bld_dEUI_median": {
+  "D1": 0.0,
+  "D2": 0.016
+ },
+ "hourly_csv_cols": 64
+}

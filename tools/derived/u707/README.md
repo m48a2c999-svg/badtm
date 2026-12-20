@@ -28,3 +28,11 @@ VF_C 수직 루버 컷오프 각도 제어, BT_T300 블라인드 일사량 기�
 | `../../detail707_build.py` | 상세 DB(`data/db/research_detail.sqlite.gz`: zone707·band707·monthly707·profile24_707)와 지역별 8,760시간 합산(`data/db/csv/hourly_area_8760.csv.gz`) 생성. 입력: res7-0..19(역삼), r4res-0..19·r4res-local(네 지역) 브랜치의 결과 파일 |
 | `verify_detail707.json` | 건물별 시간 전력 최댓값 = 압축 결과 피크(8,480건), 가구 합산 피크 = gagu4_peak(1,540건), 역삼 합산 피크 = block_257_hourly, 월별 전기 합 = 연간 전기 |
 | `../../detail707_verify.py`, `thesis_tables_6.json`, `verify_detail707_ch6.json` | 상세 DB만으로 원고 표 6-4·6-5 90칸 재현(차이 0.01 초과 0칸) |
+
+## 2026-12-20 추가 — 운전 시간 시차 참고 계산(5단계)
+
+| 파일 | 내용 |
+|---|---|
+| calc9 브랜치 `calc/r4/make_jobs_r4d.py`, `shift_offsets_r4d.csv`, `shards_d/`, `run_r4d.sh`, `.github/workflows/r4dsim.yml` | 네 지역 591동 × D1(±1시간)·D2(±2시간) 1,182회 작업 목록과 GitHub Actions 병렬 실행(20개 분담, 약 32분). 결과는 r4dres-0..19 브랜치 |
+| `../../shift707_reduce.py` | 결과를 모아 기본 DB에 shift707_offsets·shift707_bld·shift707_area·shift707_gagu를 넣고 8,760시간 CSV에 시차 열을 더함 |
+| `verify_shift707.json` | 1,182회 모두 있음, 결과의 시차 = 지정 시차, 기준 가구 피크 = gagu4_peak, 시차 0인 실행(입력이 개선 전과 같음) 341회의 재실행 차이 |
