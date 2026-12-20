@@ -36,3 +36,4 @@ VF_C 수직 루버 컷오프 각도 제어, BT_T300 블라인드 일사량 기�
 | calc9 브랜치 `calc/r4/make_jobs_r4d.py`, `shift_offsets_r4d.csv`, `shards_d/`, `run_r4d.sh`, `.github/workflows/r4dsim.yml` | 네 지역 591동 × D1(±1시간)·D2(±2시간) 1,182회 작업 목록과 GitHub Actions 병렬 실행(20개 분담, 약 32분). 결과는 r4dres-0..19 브랜치 |
 | `../../shift707_reduce.py` | 결과를 모아 기본 DB에 shift707_offsets·shift707_bld·shift707_area·shift707_gagu를 넣고 8,760시간 CSV에 시차 열을 더함 |
 | `verify_shift707.json` | 1,182회 모두 있음, 결과의 시차 = 지정 시차, 기준 가구 피크 = gagu4_peak, 시차 0인 실행(입력이 개선 전과 같음) 341회의 재실행 차이 |
+| `../../table513_verify.py`, `thesis_table_5_13.json`, `verify_table5_13.json` | 원고 표 5-13(학위논문 5.8.2항, 12/20 반영) 24칸을 기본 DB(shift707_area)와 8,760시간 CSV로 다시 계산해 대조 — 불일치 0칸 |
