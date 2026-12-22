@@ -264,7 +264,7 @@ async function liveLoad(key) {
     LIVE.src = src; LIVE.srcKey = key; LIVE.R = liveBuildRegion(src); LIVE.sel = null; $('#lbinfo').innerHTML = '';
     liveMsg(`<b>${esc(src.name)}</b> — 계산 대상 ${num(LIVE.R.tg.length)}동. ${esc(src.note || '')}`);
     if (LIVE.blkLayer) LIVE.blkLayer.remove();
-    if (src.blocks) LIVE.blkLayer = L.geoJSON({ type: 'FeatureCollection', features: src.blocks }, { style: { color: '#1E2A38', weight: 1, dashArray: '4 3', fill: false }, interactive: false }).addTo(LIVE.map);
+    if (src.blocks) LIVE.blkLayer = L.geoJSON({ type: 'FeatureCollection', features: src.blocks }, { style: { color: '#141414', weight: 1, dashArray: '4 3', fill: false }, interactive: false }).addTo(LIVE.map);
     const lls = LIVE.R.tg.flatMap(b => b.ring.map(([x, y]) => [y, x])); LIVE.map.fitBounds(L.latLngBounds(lls), { padding: [12, 12] });
     await liveDay();
   } catch (x) { if (req === LIVE.loadReq) liveMsg('<span class="pos">' + (x.message || x) + '</span>'); }
@@ -299,8 +299,8 @@ function liveTick() {
   liveDraw(); liveStats(); liveCursor(); if (LIVE.sel) liveBInfo();
 }
 /* ---------- 지도 그리기(캔버스) ---------- */
-function stateColor(v) { const a = [205, 222, 235], b = [232, 84, 30]; const t = Math.max(0, Math.min(1, v)); return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
-function irrColor(v) { const t = Math.max(0, Math.min(1, v / 600)); const a = [240, 236, 226], b = [176, 57, 26]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
+function stateColor(v) { const a = [226, 226, 226], b = [30, 30, 30]; const t = Math.max(0, Math.min(1, v)); return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
+function irrColor(v) { const t = Math.max(0, Math.min(1, v / 600)); const a = [242, 242, 242], b = [40, 40, 40]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
 function hull(pts) { pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } up.pop(); lo.pop(); return lo.concat(up); }
 function liveDraw() {
   const R = LIVE.R, cv = LIVE.canvas; if (!R || !cv) return;
@@ -319,24 +319,24 @@ function liveDraw() {
     }
     const path = new Path2D();
     for (const H of R.hc.H) { path.moveTo(X(H[0]), Y(H[0])); for (let i = 1; i < H.length; i++) path.lineTo(X(H[i]), Y(H[i])); path.closePath(); }
-    ctx.fillStyle = 'rgba(30,42,56,0.22)'; ctx.fill(path, 'nonzero');
-  } else { ctx.fillStyle = 'rgba(30,42,56,0.18)'; ctx.fillRect(0, 0, sz.x, sz.y); }
+    ctx.fillStyle = 'rgba(30,30,30,0.22)'; ctx.fill(path, 'nonzero');
+  } else { ctx.fillStyle = 'rgba(30,30,30,0.18)'; ctx.fillRect(0, 0, sz.x, sz.y); }
   // 주변 건물
-  ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(30,42,56,.45)'; ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(30,30,30,.45)'; ctx.fillStyle = 'rgba(255,255,255,.55)';
   for (const b of R.all) { if (b.tgt) continue; ctx.beginPath(); b.P.forEach((p, i) => i ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   // 대상 건물
   const S = liveCur(); const rule = LIVE.rule, kind = LRULE[rule].kind;
   R.tg.forEach((b, i) => {
     let col = '#ddd';
-    if (S) { const oo = i * 5; col = LIVE.mode === 'irr' ? irrColor(S.v[oo]) : LIVE.mode === 'shade' ? stateColor(S.v[oo + 4] / Math.max(1e-6, S.v[oo + 1] + S.v[oo + 4])) : kind === 'fixed' ? '#9AA7B4' : stateColor(moveFrac(rule, S.v, oo)); if (LIVE.mode === 'shade' && S.v[oo + 1] + S.v[oo + 4] === 0) col = '#bbb'; }
+    if (S) { const oo = i * 5; col = LIVE.mode === 'irr' ? irrColor(S.v[oo]) : LIVE.mode === 'shade' ? stateColor(S.v[oo + 4] / Math.max(1e-6, S.v[oo + 1] + S.v[oo + 4])) : kind === 'fixed' ? '#a8a8a8' : stateColor(moveFrac(rule, S.v, oo)); if (LIVE.mode === 'shade' && S.v[oo + 1] + S.v[oo + 4] === 0) col = '#bbb'; }
     ctx.beginPath(); b.P.forEach((p, k) => k ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
-    ctx.lineWidth = b === LIVE.sel ? 2.5 : 0.8; ctx.strokeStyle = b === LIVE.sel ? '#E8541E' : '#1E2A38'; ctx.stroke();
+    ctx.lineWidth = b === LIVE.sel ? 2.5 : 0.8; ctx.strokeStyle = b === LIVE.sel ? '#000' : '#1a1a1a'; ctx.stroke();
   });
   liveCompass(sp);
 }
 function liveCompass(sp) {
   const a = sp.az * D2R, r = 26, up = sp.alt > 0; const x = 34 + Math.sin(a) * r * Math.cos(Math.max(0, sp.alt) * D2R), y = 34 - Math.cos(a) * r * Math.cos(Math.max(0, sp.alt) * D2R);
-  $('#lcomp').innerHTML = `<svg viewBox="0 0 68 68" width="68" height="68"><circle cx="34" cy="34" r="${r}" fill="rgba(255,255,255,.85)" stroke="#1E2A38" stroke-width="1"/><text x="34" y="11" text-anchor="middle" font-size="8">N</text>${up ? `<line x1="34" y1="34" x2="${x}" y2="${y}" stroke="#E8541E" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#F2B33D" stroke="#E8541E"/>` : '<text x="34" y="37" text-anchor="middle" font-size="8">밤</text>'}</svg><div class="mono small">고도 ${sp.alt.toFixed(1)}°<br>방위 ${sp.az.toFixed(0)}°</div>`;
+  $('#lcomp').innerHTML = `<svg viewBox="0 0 68 68" width="68" height="68"><circle cx="34" cy="34" r="${r}" fill="rgba(255,255,255,.85)" stroke="#141414" stroke-width="1"/><text x="34" y="11" text-anchor="middle" font-size="8">N</text>${up ? `<line x1="34" y1="34" x2="${x}" y2="${y}" stroke="#000" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#000"/>` : '<text x="34" y="37" text-anchor="middle" font-size="8">밤</text>'}</svg><div class="mono small">고도 ${sp.alt.toFixed(1)}°<br>방위 ${sp.az.toFixed(0)}°</div>`;
   $('#lsun').textContent = `태양 고도 ${sp.alt.toFixed(1)}°, 방위각 ${sp.az.toFixed(0)}°(북=0°, 시계 방향) · 맑은 날 직달 일사 ${Math.round(clearSky(sp.alt, (LIVE.ymd || [0, 6])[1]).dn)} W/m²`;
 }
 function liveLegend() {
@@ -364,7 +364,7 @@ function chartSvg(id, title, series, yl, opt = {}) {
   for (let h = 0; h <= 24; h += 3) s += `<text x="${Lp + h * 60 / xmax * (W - Lp - Rp)}" y="${H - B + 16}" text-anchor="middle">${h}시</text>`;
   series.forEach((se, k) => { const d = se.v.map((v, i) => v == null ? '' : `${i && se.v[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).join(''); s += `<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w || 2}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''}/><rect x="${W - Rp - 300 + k * 150}" y="7" width="14" height="3" fill="${se.c}"/><text x="${W - Rp - 282 + k * 150}" y="12">${esc(se.label)}</text>`; });
   s += `<text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(yl)}</text>`;
-  s += `<line id="${id}-cur" class="lcur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#E8541E" stroke-width="1.5"/>`;
+  s += `<line id="${id}-cur" class="lcur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#000" stroke-width="1.5"/>`;
   return `<svg class="svgc" id="${id}" data-l="${Lp}" data-w="${W - Lp - Rp}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
 }
 function liveCharts() {

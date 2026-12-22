@@ -111,7 +111,7 @@ SCENES.push({
   html(D) {
     const [, M, Dd] = D.ymd;
     const rules = ORDER257.map(t => `<li class="s4r" data-t="${t}"><span class="tag ${ALT[t].category === '고정형 차양' ? 'mut' : 'kin'}">${esc(ALT[t].category)}</span> <b>${esc(ALT[t].name)}</b> — ${esc(ALT[t].operation)}${ALT[t].period && ALT[t].period !== '연중' ? ' · ' + esc(ALT[t].period) : ''}</li>`).join('');
-    return `<div class="stg"><svg viewBox="0 0 560 330" class="smap"><rect x="0" y="0" width="560" height="330" fill="#FFFBF2"/>
+    return `<div class="stg"><svg viewBox="0 0 560 330" class="smap"><rect x="0" y="0" width="560" height="330" fill="#fafafa"/>
     <circle id="s4sun" r="14" fill="var(--kin)"/><text id="s4t" x="20" y="28" class="sl mono">${M}월 ${Dd}일(TMYx 기상) 06:00</text><text x="540" y="28" class="sl" text-anchor="end">맑은 날 가정의 설명용 간이 계산</text>
     <text id="s4i" x="20" y="48" class="sl">창면 일사 0 W/m²</text>
     <rect x="190" y="90" width="180" height="200" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
@@ -142,15 +142,15 @@ SCENES.push({
   html(D) {
     const W = 560, Hh = 330, x0 = 56, x1 = 540, y0 = 290, y1 = 40; const all = [].concat(...Object.values(D.H)); const mn = Math.min(...all) * 0.95, mx = Math.max(...all) * 1.03;
     const X = i => x0 + (x1 - x0) * i / 23, Y = v => y0 - (y0 - y1) * (v - mn) / (mx - mn);
-    const line = (k, c) => `<path class="hl" data-k="${k}" d="${D.H[k].map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+    const line = (k, c, dash = '', w = 2.2) => `<path class="hl" data-k="${k}" d="${D.H[k].map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
     const grid = [0, 6, 12, 18, 23].map(i => `<text x="${X(i)}" y="${y0 + 20}" class="sl" text-anchor="middle">${i}시</text>`).join('');
     const yl = [(mn + mx) / 2, mx].map(v => `<text x="${x0 - 6}" y="${Y(v) + 4}" class="sl" text-anchor="end">${ft(v / 1000, 0)}</text>`).join('');
     const pk = D.ph % 24;
     return `<div class="stg"><svg viewBox="0 0 ${W} ${Hh}" class="smap"><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="var(--line)"/>${grid}${yl}<text x="${x0 - 6}" y="${y1 - 14}" class="sl" text-anchor="end">MW</text>
-    ${line('S1', '#8C949E')}${line('F0', '#1E2A38')}${line('S3', '#F2B33D')}${line('BT_T300', '#E8541E')}
+    ${line('S1', '#b0b0b0', '6 3')}${line('F0', '#5a5a5a')}${line('S3', '#8a8a8a', '2 2')}${line('BT_T300', '#000', '', 2.8)}
     <line id="s5c" x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="var(--sun)" stroke-dasharray="3 3"/>
     <text id="s5v" x="${x0 + 6}" y="${y1 + 4}" class="sl mono"></text>
-    <g transform="translate(${x1 - 215},${y0 - 80})" class="sl"><text y="0" fill="#8C949E">— 개선 전(S1)</text><text y="16" fill="#1E2A38">— 블라인드 고정(F0)</text><text y="32" fill="#B9790C">— 블라인드 컷오프 각도 제어(S3)</text><text y="48" fill="#E8541E">— 블라인드 일사량 기준 제어(BT_T300)</text></g></svg>
+    <g transform="translate(${x1 - 215},${y0 - 80})" class="sl"><text y="0" fill="#8a8a8a">‐ ‐ 개선 전(S1)</text><text y="16" fill="#5a5a5a">— 블라인드 고정(F0)</text><text y="32" fill="#777">··· 블라인드 컷오프 각도 제어(S3)</text><text y="48" fill="#000" font-weight="600">— 블라인드 일사량 기준 제어(BT_T300)</text></g></svg>
     <div class="sside"><p>${esc(META.engine)}. 건물마다 <b>개선 전 + 9개 대안 × 차폐 포함·제외</b>를 계산하고 10분 간격의 난방·냉방·조명·팬 에너지와 전력, 실내 조도·PMV를 출력한다.</p>
     <p>그래프는 ${D.ymd[1]}월 ${D.ymd[2]}일 257동 합산 전력(시간별). 개선 전 연간 피크 <b>${ft(D.blk.S1.peak_kW / 1000, 1)} MW</b>가 이날 ${pk}시에 났다. 블라인드 일사량 기준 제어는 ${ft(D.blk.BT_T300.peak_kW / 1000, 1)} MW(${pct(D.blk.BT_T300.dpeak_pct)}), 블라인드 고정은 ${ft(D.blk.F0.peak_kW / 1000, 1)} MW(${pct(D.blk.F0.dpeak_pct)}).</p>
     <div class="slog mono" id="s5log"></div></div></div>`;
@@ -211,7 +211,7 @@ function pageStory() {
   const D = storyData();
   const film = /film=1/.test(location.hash); document.body.classList.toggle('film', film); STORY.play = film;
   $('#page-story').innerHTML = `<h1>시뮬레이션 과정 — 수치가 만들어지는 길</h1>
-  <div class="svideo"><div style="position:relative;padding-top:calc(56.25% + 200px)"><iframe src="film/?embed=1" title="외피 성능 개선 연구 — 3분 논문 영상" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#030507" allow="fullscreen"></iframe></div><p class="small">연구 질문·257동·9개 대안·주요 결과·검증 한계를 담은 3분 논문 영상. 수치는 연구 CSV에서 불러오며, 움직임과 광선은 작동 원리를 설명한다. <a href="film/">논문 영상 크게 보기·저장 ↗</a></p><details style="margin:12px 0"><summary style="cursor:pointer">기존 90초 연구 과정 녹화본</summary><video controls preload="none" playsinline poster="media/story_poster.jpg" src="media/story.mp4">브라우저가 동영상을 지원하지 않는다.</video></details></div>
+  <div class="svideo"><div style="position:relative;padding-top:calc(56.25% + 200px)"><iframe src="film/?embed=1" title="외피 성능 개선 연구 — 3분 논문 영상" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#050505" allow="fullscreen"></iframe></div><p class="small">연구 질문·257동·9개 대안·주요 결과·검증 한계를 담은 3분 논문 영상. 수치는 연구 CSV에서 불러오며, 움직임과 광선은 작동 원리를 설명한다. <a href="film/">논문 영상 크게 보기·저장 ↗</a></p><details style="margin:12px 0"><summary style="cursor:pointer">기존 90초 연구 과정 녹화본</summary><video controls preload="none" playsinline poster="media/story_poster.jpg" src="media/story.mp4">브라우저가 동영상을 지원하지 않는다.</video></details></div>
   <p class="lead">대상지에서 건물을 고르고 모델을 만들어 EnergyPlus로 계산한 뒤, 개선 전 대비 변화율을 257동으로 모으기까지를 7개 장면으로 보여 준다. 표본 건물은 상세 모델 3개 동 가운데 <b>${esc(D.B.name)}</b>이고, 장면 ④의 하루 그림(태양 위치·창면 일사)만 설명용 간이 값이며, 그 밖의 숫자는 모두 연구 DB의 값이다.</p>
   <div class="splayer">
     <div class="sbar"><button class="btn" id="spp">${STORY.play ? '⏸ 일시정지' : '▶ 재생'}</button><button class="btn ghost" id="sprev">‹ 이전</button><button class="btn ghost" id="snext">다음 ›</button>

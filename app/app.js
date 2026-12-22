@@ -25,7 +25,7 @@ const ORDER = ['F0', 'LH_F0', 'VF_F0', 'S3', 'LH_C', 'VF_C', 'BT_T300', 'LT_T300
 const ORDER257 = ORDER;   // 2026-10-27: 9개 대안 모두 257동에서 같은 계산 기간(연중)으로 계산, 일사량 기준 제어는 냉방 기간 작동
 let ALT = {};
 const altName = t => (ALT[t] ? ALT[t].name : t);
-const COL = { ink: '#1E2A38', sun: '#E8541E', kin: '#F2B33D', ok: '#2F7D6B', red: '#B0391A', mut: '#8C949E', line: '#CDD1D6' };
+const COL = { ink: '#151515', sun: '#8a8a8a', kin: '#b5b5b5', ok: '#4a4a4a', red: '#a5a5a5', mut: '#c6c6c6', line: '#d6d6d6' };   // 흑백 톤(2026-12-22)
 const CLASS_DEF = {
   obstruction_class: { label: '주변 건물에 가려진 정도', levels: ['적게 가려짐', '중간', '많이 가려짐'] },
   footprint_class: { label: '평면 면적(모델)', levels: ['소', '중', '대'] },
@@ -72,7 +72,7 @@ function stripChart(groups, opt = {}) {
     let seed = 7 + i * 13; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     g.v.forEach(v => { s += `<circle cx="${x(v)}" cy="${yc + (rnd() - 0.5) * (rowH - 14)}" r="2.1" fill="${opt.color || COL.ink}" fill-opacity=".35"/>`; });
     const q1v = quant(g.v, .25), q3v = quant(g.v, .75), md = median(g.v);
-    s += `<rect x="${x(q1v)}" y="${yc - 9}" width="${Math.max(1, x(q3v) - x(q1v))}" height="18" fill="none" stroke="${COL.ink}" stroke-width="1.2"/><line x1="${x(md)}" x2="${x(md)}" y1="${yc - 12}" y2="${yc + 12}" stroke="${COL.sun}" stroke-width="3"><title>중앙값 ${sgn(md)}${opt.unit || '%'}</title></line>`;
+    s += `<rect x="${x(q1v)}" y="${yc - 9}" width="${Math.max(1, x(q3v) - x(q1v))}" height="18" fill="none" stroke="${COL.ink}" stroke-width="1.2"/><line x1="${x(md)}" x2="${x(md)}" y1="${yc - 12}" y2="${yc + 12}" stroke="#000" stroke-width="3"><title>중앙값 ${sgn(md)}${opt.unit || '%'}</title></line>`;
   });
   return svgEl(W, H, s);
 }
@@ -128,30 +128,68 @@ function pageHome() {
   const f0hi = obs(['F0', '많이 가려짐']), lhlo = obs(['LH_F0', '적게 가려짐']), lhhi = obs(['LH_F0', '많이 가려짐']);
   const cb = JSON.parse(META.class_bounds);
   $('#page-home').innerHTML = `
-  <div class="titleblock">
-    <div class="kicker">연구 홈페이지</div>
+  <section class="hx" aria-label="역삼 257동 형상 위의 차양 시뮬레이션">
+    <div class="hx-stage">
+      <canvas id="hxc" role="img" aria-label="역삼 257동 건물 형상과 하루 동안의 태양·그림자·차양 움직임(설명용 계산). 건물을 누르면 그 건물로 바뀝니다."></canvas>
+      <div class="hx-tag"><span id="hxAltCat">키네틱 파사드</span><b id="hxAltName">블라인드 일사량 기준 제어</b></div>
+      <button id="hxPrev" class="hx-arrow l" aria-label="이전 성능 개선안">&#8249;</button>
+      <button id="hxNext" class="hx-arrow r" aria-label="다음 성능 개선안">&#8250;</button>
+      <div class="hx-badge"><b id="hxTime">10:00</b><span>7월 21일 · 맑은 날</span><button id="hxPlay" aria-label="시간 흐름 멈춤">❚❚</button></div>
+    </div>
+    <div class="hx-floor" aria-hidden="true"></div>
+    <div class="hx-live"><span id="hxBld">아크플레이스 · 24층</span><i></i><span id="hxFace"></span><i></i><b id="hxCtl"></b></div>
+    <div class="hx-nums">
+      <div><span>에너지원단위 EUI</span><b id="hxE">—</b><em id="hxEu"></em></div>
+      <div><span>피크전력</span><b id="hxP">—</b><em id="hxPu"></em></div>
+      <div><span>유용조도 UDI</span><b id="hxU">—</b><em id="hxUu"></em></div>
+      <div><span>열쾌적 허용시간</span><b id="hxM">—</b><em id="hxMu"></em></div>
+    </div>
+    <p class="hx-cap">건물 형상은 역삼 257동(OpenStreetMap 윤곽·높이)입니다. 태양·그림자·차양 움직임은 2023년 7월 21일 맑은 날을 가정한 설명용 계산이고, 위 연간 수치는 그 건물·대안의 저장된 EnergyPlus 시뮬레이션 결과(주변 차폐 포함)입니다. 좌우 화살표로 성능 개선안을, 건물을 눌러 대상 건물을 바꿉니다. <a href="lab/">3D 시뮬레이션 랩에서 자세히 보기</a></p>
+  </section>
+  <div class="titleblock hx-title">
+    <div class="kicker">박사학위논문 연구 홈페이지</div>
     <h1>${esc(META.title_ko.split(' — ')[0])}</h1>
     <div class="sub">— ${esc(META.title_ko.split(' — ').slice(1).join(' — ').replace(/ —\s*$/, ''))} —</div>
     <p class="en">${esc(META.title_en)}</p>
     <div class="small">${esc(META.author)}</div>
   </div>
-  <div class="purpose"><b>연구 목적</b><br>${esc(META.purpose)}</div>
-  <div class="grid g4" style="margin:18px 0">
-    <div class="card tick stat"><b>${nB + nR4 - N_SHARED}동</b><span>계산 대상 업무 용도 건물(총계)</span><em>역삼 ${nB}동 + 서울 오피스 네 지역 ${nR4}동, ${N_SHARED}동은 두 대상에 함께 속함</em></div>
-    <div class="card tick stat"><b>${nAlt}개</b><span>외피 성능 개선안</span><em>고정형 차양 3 · 키네틱 파사드 6</em></div>
-    <div class="card tick stat"><b class="sun">${pr(Math.min(...eMeds), Math.max(...eMeds))}</b><span>역삼 257동 건물별 EUI 변화 중앙값의 범위</span><em>9개 대안, 주변 차폐 포함</em></div>
-    <div class="card tick stat"><b class="kin">28/30</b><span>네 지역 591동에서 역삼 257동과 EUI 증감 방향이 같은 지역·대안 조합</span><em>판정 유보 범위(±0.1%) 밖 30개 조합 기준, 전체 36개 중 34개</em></div>
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>연구 질문</h3><ol class="qlist">
+  <div class="hx-cols">
+    <div class="hx-col"><h2><small>연구</small>질문</h2><ol class="qlist">
       <li>외피 성능을 개선하면 기존 업무시설의 연간 에너지 사용량, 피크전력, 자연채광, 열쾌적은 개선 전보다 얼마나 달라지는가?</li>
       <li>고정형 차양과 키네틱 파사드는 어떤 지표에서 서로 다르며, 그 차이의 원인은 무엇인가?</li>
       <li>밀집지역의 건물 조건(주변 건물에 가려진 정도, 평면 규모, 층수)에 따라 효과는 어떻게 달라지며, 각 대안을 적용할 만한 조건은 무엇인가?</li></ol></div>
-    <div class="card"><h3>독창성</h3><p>${esc(META.originality)}</p><h3>범위</h3><p>${esc(META.scope)}</p></div>
+    <div class="hx-col mid"><h2><small>외피</small>성능 개선안<em>고정형 차양 3 · 키네틱 파사드 6</em></h2>
+    <div class="hx-dev">
+      <figure><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 16h40M12 22h40M12 28h40M12 34h40M12 40h40M12 46h40" stroke="currentColor" stroke-width="1.2"/></svg><figcaption>외부 블라인드</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="34" height="48" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M44 14l10 4M44 24l10 4M44 34l10 4M44 44l10 4M10 14h34M10 24h34M10 34h34M10 44h34" stroke="currentColor" stroke-width="2"/></svg><figcaption>수평 루버</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 6v52M26 6v52M34 6v52M42 6v52M50 6v52" stroke="currentColor" stroke-width="2.4"/></svg><figcaption>수직 루버</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M32 12v-6M32 58v-6M12 32h-6M58 32h-6" stroke="currentColor" stroke-width="1.6"/><path d="M24 40l8-16 8 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><figcaption>제어 규칙</figcaption></figure>
+    </div>
+      <a class="hx-more" href="#/alts">성능 개선안 보기</a></div>
+    <div class="hx-col" id="paperdl"><h2><small>논문</small>내려받기</h2>
+      <ul class="hx-dl"><li><b>박사학위논문</b><span>230쪽, A4, PDF 17.1 MB</span><a href="https://drive.google.com/file/d/12tVsd-apHlYMt38otoo-jVXo-CxRqnSX/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=12tVsd-apHlYMt38otoo-jVXo-CxRqnSX" target="_blank" rel="noopener">내려받기</a></li><li><b>연구요약</b><span>4쪽, PDF 0.4 MB</span><a href="https://drive.google.com/file/d/1xTUTjZY6c3vy180MgcdByuwq_xIcUU4G/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=1xTUTjZY6c3vy180MgcdByuwq_xIcUU4G" target="_blank" rel="noopener">내려받기</a></li><li><b>발표 슬라이드 — 대상지 선정과 연구 방법</b><span>15장, PDF 1.4 MB</span><a href="https://drive.google.com/file/d/17bCTxReYyv7n6ME2O6ipKWTmEA5zJ5jY/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=17bCTxReYyv7n6ME2O6ipKWTmEA5zJ5jY" target="_blank" rel="noopener">내려받기</a></li></ul>
+      <p class="hx-note">계산 대상 707동(역삼 257동과 네 지역 591동, 겹치는 141동은 한 번만 셈)의 결과를 담았으며, 모든 수치는 EnergyPlus 시뮬레이션 값이다. 파일은 Google Drive에서 열리며, 공유가 제한되어 있어 작성자 계정으로 로그인해야 받을 수 있다.</p></div>
+  </div>
+  <div class="hx-cols">
+    <div class="hx-col"><h2><small>핵심</small>수치</h2><div class="hx-stats">
+      <div class="stat"><b>${nB + nR4 - N_SHARED}동</b><span>계산 대상 업무 용도 건물(총계)</span><em>역삼 ${nB}동 + 서울 오피스 네 지역 ${nR4}동, ${N_SHARED}동은 두 대상에 함께 속함</em></div>
+      <div class="stat"><b>${nAlt}개</b><span>외피 성능 개선안</span><em>고정형 차양 3 · 키네틱 파사드 6</em></div>
+      <div class="stat"><b>${pr(Math.min(...eMeds), Math.max(...eMeds))}</b><span>역삼 257동 건물별 EUI 변화 중앙값의 범위</span><em>9개 대안, 주변 차폐 포함</em></div>
+      <div class="stat"><b>28/30</b><span>네 지역 591동에서 역삼 257동과 EUI 증감 방향이 같은 지역·대안 조합</span><em>판정 유보 범위(±0.1%) 밖 30개 조합 기준, 전체 36개 중 34개</em></div></div></div>
+    <div class="hx-col mid"><h2><small>직접</small>보기</h2><ul class="hx-go">
+      <li><a href="lab/">3D 시뮬레이션 랩</a><span>건물·날짜·입면을 골라 차양 작동과 연간 결과를 함께 본다</span></li>
+      <li><a href="#/story">논문 영상·과정</a><span>3분 논문 영상과 계산 과정</span></li>
+      <li><a href="#/live">실시간 시뮬레이션</a><span>지도 위에서 시각별 입면 일사와 차양 상태</span></li>
+      <li><a href="#/gen">자료 생성기</a><span>다른 지역의 건물 자료를 같은 절차로 만든다</span></li>
+      <li><a href="#/db">데이터베이스</a><span>연구 데이터베이스를 직접 조회한다</span></li></ul></div>
+    <div class="hx-col"><h2><small>연구</small>목적</h2><p>${esc(META.purpose)}</p></div>
+  </div>
+  <div class="grid g2 hx-pair">
+    <div class="card"><h3>독창성</h3><p>${esc(META.originality)}</p></div>
+    <div class="card"><h3>범위</h3><p>${esc(META.scope)}</p></div>
   </div>
   <h2>연구 흐름</h2>
   <div class="flow"><div><b>01 자료 결합</b>OpenStreetMap 건물 윤곽·높이 + 건축물대장 용도·층수·연면적</div><div><b>02 자동 모델</b>건물마다 EnergyPlus 모델(DOE 대형 사무소 기준 모델, 주변 건물 차폐)</div><div><b>03 실측 비교</b>건축HUB 월별 전기와 비교(ASHRAE Guideline 14)</div><div><b>04 성능 개선안</b>고정형 차양 · 키네틱 파사드 적용, 개선 전후 비교</div><div><b>05 건물 조건별 지표</b>가려진 정도·평면 규모·층수별 효과, 주변 차폐 포함·제외 비교, 블록 피크전력(보조)</div><div><b>06 네 지역 비교</b>서울 오피스 네 지역 591동에 같은 모델·계산 조건을 적용해 같은 지표로 비교</div></div>
-  <div class="card" id="paperdl"><h3>논문 내려받기</h3><p>박사학위논문 「서울 업무시설 밀집지역 기존 건물의 외피 성능 개선에 따른 에너지 성능 평가 — 키네틱 파사드 적용 시뮬레이션을 중심으로 —」의 전문과 연구요약, 발표 슬라이드이다. 서울 업무시설 밀집지역 다섯 곳(역삼, 도심, 강남, 여의도, 마포)의 계산 대상 707동(역삼 257동과 네 지역 591동, 겹치는 141동은 한 번만 셈) 결과를 담았으며, 모든 수치는 EnergyPlus 시뮬레이션 값이다. 파일은 Google Drive에서 열리며, 공유가 제한되어 있어 작성자 계정으로 로그인해야 받을 수 있다.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,#ddd)"><div style="flex:1 1 260px"><b>박사학위논문</b> <span class="small">(230쪽, A4, PDF 17.1 MB)</span></div><a class="btn ghost" href="https://drive.google.com/file/d/12tVsd-apHlYMt38otoo-jVXo-CxRqnSX/view" target="_blank" rel="noopener">Google Drive에서 보기</a><a class="btn sun" href="https://drive.google.com/uc?export=download&amp;id=12tVsd-apHlYMt38otoo-jVXo-CxRqnSX" target="_blank" rel="noopener">내려받기</a></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,#ddd)"><div style="flex:1 1 260px"><b>연구요약</b> <span class="small">(4쪽, PDF 0.4 MB)</span></div><a class="btn ghost" href="https://drive.google.com/file/d/1xTUTjZY6c3vy180MgcdByuwq_xIcUU4G/view" target="_blank" rel="noopener">Google Drive에서 보기</a><a class="btn sun" href="https://drive.google.com/uc?export=download&amp;id=1xTUTjZY6c3vy180MgcdByuwq_xIcUU4G" target="_blank" rel="noopener">내려받기</a></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,#ddd)"><div style="flex:1 1 260px"><b>발표 슬라이드 — 대상지 선정과 연구 방법</b> <span class="small">(15장, PDF 1.4 MB)</span></div><a class="btn ghost" href="https://drive.google.com/file/d/17bCTxReYyv7n6ME2O6ipKWTmEA5zJ5jY/view" target="_blank" rel="noopener">Google Drive에서 보기</a><a class="btn sun" href="https://drive.google.com/uc?export=download&amp;id=17bCTxReYyv7n6ME2O6ipKWTmEA5zJ5jY" target="_blank" rel="noopener">내려받기</a></div></div>
   <h2>논문 지도</h2>
   <p class="small">논문 원고(제1~9장, 부록 A·B)의 장·절과 표가 이 사이트의 어느 페이지에 있는지. 원고 제5장의 중심 수치는 707동 전체의 건물별 값이고, 이 사이트의 결과·건물 특성별·성능 개선안 페이지는 시간별 결과를 저장한 역삼 지역 257동 자료로 계산한다(네 지역은 네 지역 페이지). 역삼 지역과 네 지역의 값은 아래 페이지와 <a href="#/db">데이터베이스</a>에서 다시 확인할 수 있다.</p>
   <table class="tmap"><tr><th>원고</th><th>내용</th><th>사이트</th></tr>
@@ -179,9 +217,9 @@ function pageHome() {
 
 /* ---------------- 페이지: 대상지·건물 ---------------- */
 let MAP = null, LAYER = null, SEL = null, SORT = { k: 'floors', d: -1 };
-const blockColor = { NE: '#1E2A38', NW: '#E8541E', SE: '#2F7D6B', SW: '#B9790C' };
-const seq3 = ['#F6D3BF', '#EE8A55', '#B0391A'];
-function divColor(v, lim) { if (v == null) return '#ccc'; const t = Math.max(-1, Math.min(1, v / lim)); const mix = (a, b, u) => a.map((x, i) => Math.round(x + (b[i] - x) * u)); const mid = [238, 236, 230], neg = [47, 125, 107], pos = [176, 57, 26]; const c = t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); return `rgb(${c.join(',')})`; }
+const blockColor = { NE: '#1a1a1a', NW: '#5e5e5e', SE: '#9c9c9c', SW: '#d2d2d2' };
+const seq3 = ['#e4e4e4', '#9c9c9c', '#3a3a3a'];
+function divColor(v, lim) { if (v == null) return '#ccc'; const t = Math.max(-1, Math.min(1, v / lim)); const mix = (a, b, u) => a.map((x, i) => Math.round(x + (b[i] - x) * u)); const mid = [150, 150, 150], neg = [28, 28, 28], pos = [242, 242, 242]; const c = t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); return `rgb(${c.join(',')})`; }
 function pageSite() {
   const alts = ORDER257.map(t => `<option value="${t}">${esc(altName(t))}</option>`).join('');
   $('#page-site').innerHTML = `
@@ -247,7 +285,7 @@ function drawMap() {
   const mode = $('#mcolor').value; const rows = siteRows();
   for (const b of rows) {
     if (!b.polygon) continue;
-    const pg = L.polygon(JSON.parse(b.polygon), { color: SEL === b.sim_name ? COL.sun : '#333', weight: SEL === b.sim_name ? 3 : 0.6, fillColor: colorOf(b, mode), fillOpacity: 0.85 });
+    const pg = L.polygon(JSON.parse(b.polygon), { color: SEL === b.sim_name ? '#000' : '#333', weight: SEL === b.sim_name ? 3.5 : 0.6, fillColor: colorOf(b, mode), fillOpacity: 0.85 });
     pg.bindTooltip(`${esc(b.name)} · ${b.floors}층`); pg.on('click', () => selectBuilding(b.sim_name, false)); pg.addTo(LAYER);
   }
   r4DrawMarkers($('#malt').value, mcond(), mode);
@@ -260,7 +298,7 @@ function drawMap() {
 /* 네 지역(도심·강남·여의도·마포)의 대상 구역·가구 경계를 대상지 지도에 겹친다. 자료: data/upis(서울 UPIS 2026-09, 자료 생성기와 같은 파일), 마포는 data/r4/area_mpo.geojson(용도지역 기준 구역).
    네 지역 계산 대상 591동은 r4DrawMarkers(app/r4.js)가 점으로 그린다(상태는 districts 표). */
 const REG = { layers: {}, bounds: {}, done: false };
-const REG_COL = { '도심(CBD)': '#7a4f9d', '강남(GBD)': '#1f6f8b', '여의도(YBD)': '#b06a2a', '마포(MPO)': '#2f7d6b' };
+const REG_COL = { '도심(CBD)': '#111111', '강남(GBD)': '#4f4f4f', '여의도(YBD)': '#858585', '마포(MPO)': '#ababab' };
 async function drawRegions() {
   if (REG.done || typeof PRESET === 'undefined') return; REG.done = true;
   const D = Object.fromEntries(q('SELECT code, name, status FROM districts').map(r => [r.code, r]));

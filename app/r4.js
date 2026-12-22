@@ -3,7 +3,7 @@
 'use strict';
 const R4A = ['CBD', 'GBD', 'YBD', 'MPO'];
 const R4N = { CBD: '도심', GBD: '강남', YBD: '여의도', MPO: '마포' };
-const R4COL = { CBD: '#7a4f9d', GBD: '#1f6f8b', YBD: '#b06a2a', MPO: '#2f7d6b' };
+const R4COL = { CBD: '#111111', GBD: '#4f4f4f', YBD: '#858585', MPO: '#ababab' };
 const r4ok = () => { try { return q("SELECT COUNT(*) n FROM area4_areas")[0].n > 0; } catch (e) { return false; } };
 const R4ST = { alt: 'F0', cond: '차폐 포함', subset: 'all', ter: 'F0' };
 const TERL = { low: '적게 가려짐', mid: '중간', high: '많이 가려짐' };
