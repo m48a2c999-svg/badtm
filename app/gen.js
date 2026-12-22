@@ -153,11 +153,11 @@ async function genRun() {
   } catch (x) { step('오류: ' + x.message, 'pos'); }
   $('#grun').disabled = false;
 }
-function covColor(v) { if (v == null) return '#ccc'; const t = Math.max(0, Math.min(1, v / 70)); const a = [244, 244, 244], b = [40, 40, 40]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
+function covColor(v) { if (v == null) return '#ccc'; const t = Math.max(0, Math.min(1, v / 70)); const a = [246, 211, 191], b = [176, 57, 26]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; }
 function genDraw() {
   if (GEN.layer) GEN.layer.remove();
   GEN.layer = L.layerGroup().addTo(GEN.map);
-  const gj = L.geoJSON({ type: 'FeatureCollection', features: GEN.blocks }, { style: f => ({ color: '#141414', weight: 1, fillColor: covColor(f.properties.coverage_pct), fillOpacity: .7 }), onEachFeature: (f, l) => l.bindTooltip(`${esc(f.properties.plan)} 가구 ${f.properties.block}<br>건물 ${f.properties.n_bld}동 · 건폐율 ${f.properties.coverage_pct ?? '—'}%`) }).addTo(GEN.layer);
+  const gj = L.geoJSON({ type: 'FeatureCollection', features: GEN.blocks }, { style: f => ({ color: '#1E2A38', weight: 1, fillColor: covColor(f.properties.coverage_pct), fillOpacity: .7 }), onEachFeature: (f, l) => l.bindTooltip(`${esc(f.properties.plan)} 가구 ${f.properties.block}<br>건물 ${f.properties.n_bld}동 · 건폐율 ${f.properties.coverage_pct ?? '—'}%`) }).addTo(GEN.layer);
   for (const b of GEN.bld) L.polygon(b.ring.map(([x, y]) => [y, x]), { color: '#333', weight: .5, fill: false }).addTo(GEN.layer);
   GEN.map.fitBounds(gj.getBounds(), { padding: [10, 10] });
 }

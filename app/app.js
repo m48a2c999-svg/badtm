@@ -25,7 +25,7 @@ const ORDER = ['F0', 'LH_F0', 'VF_F0', 'S3', 'LH_C', 'VF_C', 'BT_T300', 'LT_T300
 const ORDER257 = ORDER;   // 2026-10-27: 9개 대안 모두 257동에서 같은 계산 기간(연중)으로 계산, 일사량 기준 제어는 냉방 기간 작동
 let ALT = {};
 const altName = t => (ALT[t] ? ALT[t].name : t);
-const COL = { ink: '#151515', sun: '#8a8a8a', kin: '#b5b5b5', ok: '#4a4a4a', red: '#a5a5a5', mut: '#c6c6c6', line: '#d6d6d6' };   // 흑백 톤(2026-12-22)
+const COL = { ink: '#1E2A38', sun: '#E8541E', kin: '#F2B33D', ok: '#2F7D6B', red: '#B0391A', mut: '#8C949E', line: '#CDD1D6' };
 const CLASS_DEF = {
   obstruction_class: { label: '주변 건물에 가려진 정도', levels: ['적게 가려짐', '중간', '많이 가려짐'] },
   footprint_class: { label: '평면 면적(모델)', levels: ['소', '중', '대'] },
@@ -72,7 +72,7 @@ function stripChart(groups, opt = {}) {
     let seed = 7 + i * 13; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     g.v.forEach(v => { s += `<circle cx="${x(v)}" cy="${yc + (rnd() - 0.5) * (rowH - 14)}" r="2.1" fill="${opt.color || COL.ink}" fill-opacity=".35"/>`; });
     const q1v = quant(g.v, .25), q3v = quant(g.v, .75), md = median(g.v);
-    s += `<rect x="${x(q1v)}" y="${yc - 9}" width="${Math.max(1, x(q3v) - x(q1v))}" height="18" fill="none" stroke="${COL.ink}" stroke-width="1.2"/><line x1="${x(md)}" x2="${x(md)}" y1="${yc - 12}" y2="${yc + 12}" stroke="#000" stroke-width="3"><title>중앙값 ${sgn(md)}${opt.unit || '%'}</title></line>`;
+    s += `<rect x="${x(q1v)}" y="${yc - 9}" width="${Math.max(1, x(q3v) - x(q1v))}" height="18" fill="none" stroke="${COL.ink}" stroke-width="1.2"/><line x1="${x(md)}" x2="${x(md)}" y1="${yc - 12}" y2="${yc + 12}" stroke="${COL.sun}" stroke-width="3"><title>중앙값 ${sgn(md)}${opt.unit || '%'}</title></line>`;
   });
   return svgEl(W, H, s);
 }
@@ -128,6 +128,7 @@ function pageHome() {
   const f0hi = obs(['F0', '많이 가려짐']), lhlo = obs(['LH_F0', '적게 가려짐']), lhhi = obs(['LH_F0', '많이 가려짐']);
   const cb = JSON.parse(META.class_bounds);
   $('#page-home').innerHTML = `
+  <div class="hx-scroll" id="hxScroll"><div class="hx-sticky" id="hxSticky">
   <section class="hx" aria-label="역삼 257동 형상 위의 차양 시뮬레이션">
     <div class="hx-stage">
       <canvas id="hxc" role="img" aria-label="역삼 257동 건물 형상과 하루 동안의 태양·그림자·차양 움직임(설명용 계산). 건물을 누르면 그 건물로 바뀝니다."></canvas>
@@ -137,6 +138,7 @@ function pageHome() {
       <div class="hx-badge"><b id="hxTime">10:00</b><span>7월 21일 · 맑은 날</span><button id="hxPlay" aria-label="시간 흐름 멈춤">❚❚</button></div>
     </div>
     <div class="hx-floor" aria-hidden="true"></div>
+    <div class="hx-story" aria-live="polite"><span id="hxSk"></span><b id="hxSt"></b><p id="hxSx"></p><div class="hx-dots" id="hxDots"><i title="처음"></i><i title="01 자료 결합"></i><i title="02 자동 모델"></i><i title="03 태양과 차양"></i><i title="04 대안 비교"></i><i title="05 밀집 조건"></i></div><div class="hx-prog"><u id="hxBar"></u></div></div>
     <div class="hx-live"><span id="hxBld">아크플레이스 · 24층</span><i></i><span id="hxFace"></span><i></i><b id="hxCtl"></b></div>
     <div class="hx-nums">
       <div><span>에너지원단위 EUI</span><b id="hxE">—</b><em id="hxEu"></em></div>
@@ -144,8 +146,10 @@ function pageHome() {
       <div><span>유용조도 UDI</span><b id="hxU">—</b><em id="hxUu"></em></div>
       <div><span>열쾌적 허용시간</span><b id="hxM">—</b><em id="hxMu"></em></div>
     </div>
-    <p class="hx-cap">건물 형상은 역삼 257동(OpenStreetMap 윤곽·높이)입니다. 태양·그림자·차양 움직임은 2023년 7월 21일 맑은 날을 가정한 설명용 계산이고, 위 연간 수치는 그 건물·대안의 저장된 EnergyPlus 시뮬레이션 결과(주변 차폐 포함)입니다. 좌우 화살표로 성능 개선안을, 건물을 눌러 대상 건물을 바꿉니다. <a href="lab/">3D 시뮬레이션 랩에서 자세히 보기</a></p>
+
   </section>
+  </div></div>
+  <p class="hx-cap">건물 형상은 역삼 257동(OpenStreetMap 윤곽·높이)이고, 건물 색은 장식입니다(05 단계의 초록·주황만 건물별 EUI 변화 값). 태양·그림자·차양 움직임은 2023년 7월 21일 맑은 날을 가정한 설명용 계산이고, 위 연간 수치는 그 건물·대안의 저장된 EnergyPlus 시뮬레이션 결과(주변 차폐 포함)입니다. 좌우 화살표로 성능 개선안을, 건물을 눌러 대상 건물을 바꿉니다. <a href="lab/">3D 시뮬레이션 랩에서 자세히 보기</a></p>
   <div class="titleblock hx-title">
     <div class="kicker">박사학위논문 연구 홈페이지</div>
     <h1>${esc(META.title_ko.split(' — ')[0])}</h1>
@@ -217,9 +221,9 @@ function pageHome() {
 
 /* ---------------- 페이지: 대상지·건물 ---------------- */
 let MAP = null, LAYER = null, SEL = null, SORT = { k: 'floors', d: -1 };
-const blockColor = { NE: '#1a1a1a', NW: '#5e5e5e', SE: '#9c9c9c', SW: '#d2d2d2' };
-const seq3 = ['#e4e4e4', '#9c9c9c', '#3a3a3a'];
-function divColor(v, lim) { if (v == null) return '#ccc'; const t = Math.max(-1, Math.min(1, v / lim)); const mix = (a, b, u) => a.map((x, i) => Math.round(x + (b[i] - x) * u)); const mid = [150, 150, 150], neg = [28, 28, 28], pos = [242, 242, 242]; const c = t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); return `rgb(${c.join(',')})`; }
+const blockColor = { NE: '#1E2A38', NW: '#E8541E', SE: '#2F7D6B', SW: '#B9790C' };
+const seq3 = ['#F6D3BF', '#EE8A55', '#B0391A'];
+function divColor(v, lim) { if (v == null) return '#ccc'; const t = Math.max(-1, Math.min(1, v / lim)); const mix = (a, b, u) => a.map((x, i) => Math.round(x + (b[i] - x) * u)); const mid = [238, 236, 230], neg = [47, 125, 107], pos = [176, 57, 26]; const c = t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); return `rgb(${c.join(',')})`; }
 function pageSite() {
   const alts = ORDER257.map(t => `<option value="${t}">${esc(altName(t))}</option>`).join('');
   $('#page-site').innerHTML = `
@@ -285,7 +289,7 @@ function drawMap() {
   const mode = $('#mcolor').value; const rows = siteRows();
   for (const b of rows) {
     if (!b.polygon) continue;
-    const pg = L.polygon(JSON.parse(b.polygon), { color: SEL === b.sim_name ? '#000' : '#333', weight: SEL === b.sim_name ? 3.5 : 0.6, fillColor: colorOf(b, mode), fillOpacity: 0.85 });
+    const pg = L.polygon(JSON.parse(b.polygon), { color: SEL === b.sim_name ? COL.sun : '#333', weight: SEL === b.sim_name ? 3 : 0.6, fillColor: colorOf(b, mode), fillOpacity: 0.85 });
     pg.bindTooltip(`${esc(b.name)} · ${b.floors}층`); pg.on('click', () => selectBuilding(b.sim_name, false)); pg.addTo(LAYER);
   }
   r4DrawMarkers($('#malt').value, mcond(), mode);
@@ -298,7 +302,7 @@ function drawMap() {
 /* 네 지역(도심·강남·여의도·마포)의 대상 구역·가구 경계를 대상지 지도에 겹친다. 자료: data/upis(서울 UPIS 2026-09, 자료 생성기와 같은 파일), 마포는 data/r4/area_mpo.geojson(용도지역 기준 구역).
    네 지역 계산 대상 591동은 r4DrawMarkers(app/r4.js)가 점으로 그린다(상태는 districts 표). */
 const REG = { layers: {}, bounds: {}, done: false };
-const REG_COL = { '도심(CBD)': '#111111', '강남(GBD)': '#4f4f4f', '여의도(YBD)': '#858585', '마포(MPO)': '#ababab' };
+const REG_COL = { '도심(CBD)': '#7a4f9d', '강남(GBD)': '#1f6f8b', '여의도(YBD)': '#b06a2a', '마포(MPO)': '#2f7d6b' };
 async function drawRegions() {
   if (REG.done || typeof PRESET === 'undefined') return; REG.done = true;
   const D = Object.fromEntries(q('SELECT code, name, status FROM districts').map(r => [r.code, r]));

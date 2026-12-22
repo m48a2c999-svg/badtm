@@ -4,7 +4,7 @@ import {loadPaperData,CHAPTERS,chapterIndex} from './paper-data.mjs';
 import {createPaperRenderer} from './paper-scenes.mjs?v=202612020130';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const canvas=$('#film'),ctx=canvas.getContext('2d',{alpha:false}),W=1920,H=1080,DURATION=180;
-const C={white:'#e7e7e7',grey:'#848484',gold:'#efefef',cyan:'#f1f1f1'};
+const C={white:'#e4e8e6',grey:'#78868e',gold:'#e7b881',cyan:'#9ed4d0'};
 const S={t:0,playing:false,last:0,ready:false,chapter:-1,rec:null,recordURL:null,buildings:[],region:[],points:[],results:null};
 const rand=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453123;return x-Math.floor(x);};
 const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -18,13 +18,13 @@ function poly3(P,points,fill,stroke,width=1,alpha=1){const p=points.map(P);if(p.
 function glow(x,y,r,color,alpha=.3){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
 function point(P,p,r=1.5,color=C.white,alpha=.8){const s=P(p);if(s[2]<2||s[0]<-20||s[0]>W+20||s[1]<-20||s[1]>H+20)return;ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(s[0],s[1],r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
 function base(t){
- ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);
- const g=ctx.createRadialGradient(W*.56,H*.48,20,W*.52,H*.48,W*.65);g.addColorStop(0,'#1a1a1a');g.addColorStop(.6,'#0c0c0c');g.addColorStop(1,'#030303');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#030507';ctx.fillRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W*.56,H*.48,20,W*.52,H*.48,W*.65);g.addColorStop(0,'#101b22');g.addColorStop(.6,'#070d11');g.addColorStop(1,'#020304');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // Low-contrast spatial dust. Its density carries no quantitative meaning.
- for(let i=0;i<210;i++){const x=(rand(i+10)*W+t*(rand(i+200)-.5)*2+W)%W,y=rand(i+400)*H;ctx.fillStyle=`rgba(200,200,200,${.04+rand(i+700)*.2})`;ctx.fillRect(x,y,rand(i+80)>.96?2:1,rand(i+80)>.96?2:1);}
+ for(let i=0;i<210;i++){const x=(rand(i+10)*W+t*(rand(i+200)-.5)*2+W)%W,y=rand(i+400)*H;ctx.fillStyle=`rgba(184,201,210,${.04+rand(i+700)*.2})`;ctx.fillRect(x,y,rand(i+80)>.96?2:1,rand(i+80)>.96?2:1);}
 }
 function caption(k,title,subline,opacity=1){
- ctx.globalAlpha=opacity;text(k,64,867,15,C.gold,400,'left',mono);text(title,64,928,45,C.white,500);text(subline,66,975,20,'#a1a1a1');ctx.globalAlpha=1;
+ ctx.globalAlpha=opacity;text(k,64,867,15,C.gold,400,'left',mono);text(title,64,928,45,C.white,500);text(subline,66,975,20,'#95a3ac');ctx.globalAlpha=1;
 }
 function city(t,alpha=1,zoom=0){
  ctx.save();ctx.globalAlpha=alpha;
@@ -33,16 +33,16 @@ function city(t,alpha=1,zoom=0){
  // Sparse city edges resolve as the point cloud settles onto the real footprints.
  S.region.forEach(b=>{const target=b.sim_name==='ARK',ring=b.ring,h=b.height_m*build;
   for(let i=0;i<ring.length;i++){const a=ring[i],v=ring[(i+1)%ring.length];const aa=[a[0],h,a[1]],bb=[v[0],h,v[1]];
-   line3(P,aa,bb,target?C.gold:'#828282',target?1.8:.6,alpha*build*(target?.9:.25));
-   if(i%2===0||target)line3(P,[a[0],0,a[1]],aa,target?'#b3b3b3':'#646464',target?1.2:.6,alpha*build*(target?.6:.19));
+   line3(P,aa,bb,target?C.gold:'#6a8793',target?1.8:.6,alpha*build*(target?.9:.25));
+   if(i%2===0||target)line3(P,[a[0],0,a[1]],aa,target?'#aeb5ae':'#4b6874',target?1.2:.6,alpha*build*(target?.6:.19));
   }
-  if(target&&build>.1){for(let j=1;j<b.floors;j++)for(let i=0;i<ring.length;i++){const a=ring[i],v=ring[(i+1)%ring.length];line3(P,[a[0],h*j/b.floors,a[1]],[v[0],h*j/b.floors,v[1]],'#979797',.6,alpha*.42);}}
+  if(target&&build>.1){for(let j=1;j<b.floors;j++)for(let i=0;i<ring.length;i++){const a=ring[i],v=ring[(i+1)%ring.length];line3(P,[a[0],h*j/b.floors,a[1]],[v[0],h*j/b.floors,v[1]],'#879b9a',.6,alpha*.42);}}
  });
  for(let i=0;i<S.points.length;i++){
   const p=S.points[i],a=i*.618+t*.13,rad=150+rand(i+31)*390,phase=(1-collect);
   const source=[Math.cos(a)*rad,80+Math.sin(a*.7+t*.15)*220,Math.sin(a)*rad];
   const v=p.map((x,j)=>mix(source[j],x,collect));const tail=v.map((x,j)=>x+(source[j]-x)*.035*phase);
-  line3(P,tail,v,i%17===0?C.gold:'#cacaca',.95,alpha*(.22+.5*phase));point(P,v,(i%29===0?2.5:1.3)*(.8+.4*phase),i%17===0?C.gold:C.white,alpha*(.5+.45*rand(i)));
+  line3(P,tail,v,i%17===0?C.gold:'#bfccd3',.95,alpha*(.22+.5*phase));point(P,v,(i%29===0?2.5:1.3)*(.8+.4*phase),i%17===0?C.gold:C.white,alpha*(.5+.45*rand(i)));
  }
  const roof=P([0,S.ark.height_m+10,0]);
  if(t>7){text('ARK',roof[0]+15,roof[1]-16,18,C.gold,400,'left',mono);}
@@ -50,15 +50,15 @@ function city(t,alpha=1,zoom=0){
 }
 function panel(P,angle,{alpha=1,edges=true}={}){
  // Each blade is a rigid plane, with one shared rotation angle and a fixed axis.
- for(const x of [-50,50]){line3(P,[x,-48,0],[x,48,0],'#696969',3,alpha);line3(P,[x,-48,-4],[x,48,-4],'#3c3c3c',4,alpha);}
- line3(P,[-50,-48,0],[50,-48,0],'#8d8d8d',1,alpha);line3(P,[-50,48,0],[50,48,0],'#8d8d8d',1,alpha);
+ for(const x of [-50,50]){line3(P,[x,-48,0],[x,48,0],'#596c76',3,alpha);line3(P,[x,-48,-4],[x,48,-4],'#253f4b',4,alpha);}
+ line3(P,[-50,-48,0],[50,-48,0],'#789199',1,alpha);line3(P,[-50,48,0],[50,48,0],'#789199',1,alpha);
  const blades=Array.from({length:15},(_,i)=>({i,points:slatCorners((i-7)*6,angle)}));blades.sort((a,b)=>P(a.points[0])[2]-P(b.points[0])[2]).reverse();
  for(const b of blades){const corners=b.points,luminance=Math.round(31+Math.sin(angle)*22);const fill=`rgb(${luminance-5},${luminance+7},${luminance+13})`;
-  const under=corners.map(p=>[p[0],p[1]-.48,p[2]]);poly3(P,under,'#151515',null,1,alpha);
-  poly3(P,corners,fill,'#909090',.7,alpha);
-  line3(P,corners[2],corners[3],C.gold,1.8,alpha*.85);line3(P,corners[0],corners[1],'#d1d1d1',1,alpha*.62);
+  const under=corners.map(p=>[p[0],p[1]-.48,p[2]]);poly3(P,under,'#0c161c',null,1,alpha);
+  poly3(P,corners,fill,'#7f939b',.7,alpha);
+  line3(P,corners[2],corners[3],C.gold,1.8,alpha*.85);line3(P,corners[0],corners[1],'#c6d4d5',1,alpha*.62);
   for(const x of [-49,49])point(P,[x,(b.i-7)*6,0],1.8,C.gold,alpha*.8);
-  if(edges&&b.i===7)line3(P,[-55,0,0],[55,0,0],'#e9e9e9',.8,alpha*.6);
+  if(edges&&b.i===7)line3(P,[-55,0,0],[55,0,0],'#c5a476',.8,alpha*.6);
  }
 }
 function beamGeometry(angle){
@@ -76,10 +76,10 @@ function beams(P,angle,t,{alpha=1,detail=false}={}){
   const speed=(t*.32+rand(i+120))%1,trail=.07;
   const endT=b.hit?b.hit.distance:235;
   const a=add(b.origin,mul(b.direction,Math.max(0,speed-trail)*endT)),p=add(b.origin,mul(b.direction,speed*endT));
-  line3(P,a,p,b.hit?C.gold:'#dddddd',1.8,alpha*.82);point(P,p,1.9,b.hit?C.gold:C.white,alpha*.95);
+  line3(P,a,p,b.hit?C.gold:'#d1e1dc',1.8,alpha*.82);point(P,p,1.9,b.hit?C.gold:C.white,alpha*.95);
   if(b.hit){
    point(P,b.hit.point,1.65,C.gold,alpha*.85);
-   if(i%3===0){const refl=add(b.hit.point,mul(b.hit.reflected,19));line3(P,b.hit.point,refl,'#eaeaea',.8,alpha*.18);}
+   if(i%3===0){const refl=add(b.hit.point,mul(b.hit.reflected,19));line3(P,b.hit.point,refl,'#d4a476',.8,alpha*.18);}
   }else{
    const front=add(b.origin,mul(b.direction,155));line3(P,front,b.end,C.cyan,1,alpha*.35);
   }
